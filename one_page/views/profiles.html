@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><style>[data-preview-hidden]{display:none!important}a[data-preview-pdf]{color:inherit;text-decoration:none;cursor:help}</style><script>
+(()=>{/* Preview: hide data downloads, keep chart images, neutralise links to source PDFs. */
+const DATA=/\b(download|export)\b/i, IMAGE=/\b(svg|png|image)\b/i;
+const oc=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&!/\.(svg|png)$/i.test(this.getAttribute('download')||''))return;return oc.call(this)};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&!/\.(svg|png)$/i.test(a.getAttribute('download')||a.getAttribute('href')||'')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function sweep(root){
+ for(const el of root.querySelectorAll?root.querySelectorAll('a,button'):[]){
+  const t=(el.textContent||'').trim(),h=el.getAttribute('href')||'';
+  if(el.closest('nav,header')&&!/\.(csv|zip|xlsx|tsv)/i.test(h))continue;
+  if(el.tagName==='A'&&/(^|\/)sources\/[^#]*\.pdf/i.test(decodeURI(h))){el.removeAttribute('href');el.setAttribute('data-preview-pdf','');el.title='Source PDFs are not included in this preview';continue}
+  const dataLink=/(^|\/)(downloads)\//.test(h)||/\.(csv|zip|xlsx|tsv)(\?|#|$)/i.test(h)||(el.hasAttribute('download')&&!/\.(svg|png)$/i.test(el.getAttribute('download')||h));
+  if(dataLink||(DATA.test(t)&&!IMAGE.test(t)))el.setAttribute('data-preview-hidden','');
+ }}
+const go=()=>{sweep(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){sweep(n.parentNode||n)}}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><base href="../../dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The TB story · India TB Data</title><link rel="stylesheet" href="story.css">
+<script defer src="assets/story/index.js"></script><script defer src="story.js"></script><link rel="stylesheet" href="release-theme.css"><link rel="stylesheet" href="../one_page/view.css"></head>
+<body><a class="skip" href="#main">Skip to the story</a>
+
+<main id="main" class="wrap"><nav class="story-switch" aria-label="Story views"><a href="story.html">National story</a><span aria-current="page">Explore by state and year</span></nav><div class="intro"><p class="eyebrow">The reports, in context</p><h1>India’s TB story</h1><p>From finding people with TB to completing treatment.</p></div>
+<form class="story-controls" aria-label="Story filters"><label>Place<select id="story-state"></select></label><label>Year<select id="story-year"></select></label><p id="year-context"></p></form>
+<p id="story-status" role="status" aria-live="polite"></p>
+<div id="findings"></div>
+<p class="atlas-link">Explore more measures and district maps in the <a href="atlas.html">full atlas</a>.</p>
+</main><footer class="wrap"><a href="about.html">Sources and methods</a><a href="download.html">Download the data</a><span>Central TB Division annual reports · <a href="mailto:suraj.bhor4@gmail.com">Report a correction</a></span><small class="tb-number-key">1 lakh = 100,000 (100K).</small></footer>
+<script src="../one_page/view.js"></script></body></html>

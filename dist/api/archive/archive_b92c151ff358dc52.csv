@@ -1,0 +1,37 @@
+State_UT,tb_tribal_cases_treatment_initiated_private_count__2021,tb_tribal_cases_treatment_initiated_private_count__2022,tb_tribal_cases_treatment_initiated_private_count__2023,tb_tribal_cases_treatment_initiated_private_count__2024,tb_tribal_cases_treatment_initiated_private_percentage__2021,tb_tribal_cases_treatment_initiated_private_percentage__2022,tb_tribal_cases_treatment_initiated_private_percentage__2023,tb_tribal_cases_treatment_initiated_private_percentage__2024,tb_tribal_cases_treatment_initiated_private_source_note__2021,tb_tribal_cases_treatment_initiated_private_source_note__2022,tb_tribal_cases_treatment_initiated_private_source_note__2023,tb_tribal_cases_treatment_initiated_private_source_note__2024,tb_tribal_cases_treatment_initiated_public_count__2021,tb_tribal_cases_treatment_initiated_public_count__2022,tb_tribal_cases_treatment_initiated_public_count__2023,tb_tribal_cases_treatment_initiated_public_count__2024,tb_tribal_cases_treatment_initiated_public_percentage__2021,tb_tribal_cases_treatment_initiated_public_percentage__2022,tb_tribal_cases_treatment_initiated_public_percentage__2023,tb_tribal_cases_treatment_initiated_public_percentage__2024,tb_tribal_cases_treatment_initiated_public_source_note__2022,tb_tribal_cases_treatment_initiated_public_source_note__2023,tb_tribal_cases_treatment_initiated_public_source_note__2024,tb_tribal_cases_treatment_initiated_total_count__2021,tb_tribal_cases_treatment_initiated_total_count__2022,tb_tribal_cases_treatment_initiated_total_count__2023,tb_tribal_cases_treatment_initiated_total_count__2024,tb_tribal_cases_treatment_initiated_total_percentage__2021,tb_tribal_cases_treatment_initiated_total_percentage__2022,tb_tribal_cases_treatment_initiated_total_percentage__2023,tb_tribal_cases_treatment_initiated_total_percentage__2024,tb_tribal_cases_treatment_initiated_total_source_note__2022,tb_tribal_cases_treatment_initiated_total_source_note__2023,tb_tribal_cases_treatment_initiated_total_source_note__2024
+Andaman and Nicobar Islands,,,0,,,,,,(NA),NA,NA,NA,79,62,91,80,100,98.4,98.9,92,,,,79,62,91,80,100,98.4,98.9,92,,,
+Andhra Pradesh,1234,2347,2489,2220,100,99.8,99.8,99.7,,,,,6995,9253,9866,5352,98,97.8,98.1,98.2,,,,8229,11600,12355,7572,98,98.2,98.5,98.6,,,
+Arunachal Pradesh,1,,3,14,100,,50,93.3,,NA,,,2117,2574,2861,2651,96,94.8,95.4,94.9,,,,2118,2574,2864,2665,96,94.8,95.3,94.9,,,
+Assam,455,653,884,1050,99,96.9,93.4,94.7,,,,,5512,6226,7336,7797,97,97.4,96.6,96.4,,,,5967,6879,8220,8847,98,97.3,96.2,96.2,,,
+Bihar,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA
+Chandigarh,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA
+Chhattisgarh,1146,938,1467,1349,99,95.7,99.6,98.7,,,,,9363,10481,12656,11786,99,98.3,98.1,97.7,,,,10509,11419,14123,13135,99,98.1,98.3,97.8,,,
+Dadra and Nagar Haveli and Daman and Diu,52,38,61,52,98,100.0,100,100,,,,,427,426,496,450,98,98.6,98.2,100,,,,479,464,557,502,98,98.7,98.4,100,,,
+Delhi,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA
+Goa,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA
+Gujarat,3948,3815,3850,4194,99,99.7,99.4,99.5,,,,,15362,18245,20002,19182,98,98.0,96.9,98,,,,19310,22060,23852,23376,98,98.3,97.3,98.3,,,
+Haryana,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA
+Himachal Pradesh,2,4,0,,67,100.0,,,,,NA,NA,283,373,432,379,99,98.2,96.4,98.2,,,,285,377,432,379,99,98.2,96.4,98.2,,,
+Jammu and Kashmir,19,,2,9,86,,100,100,,NA,,,275,56,67,58,98,98.2,94.4,95.1,,,,294,56,69,67,97,98.2,94.5,95.7,,,
+Jharkhand,8185,8965,6025,5940,99,99.6,98.5,98.2,,,,,16668,18192,25228,28112,94,95.2,96,97.2,,,,24853,27157,31253,34052,96,96.6,96.5,97.4,,,
+Karnataka,33,64,122,138,100,58.2,97.6,95.8,,,,,2082,2274,2579,2514,94,84.7,97.3,97.1,,,,2115,2338,2701,2652,94,83.7,97.3,97.1,,,
+Kerala,33,13,13,13,87,76.5,92.9,72.2,,,,,832,786,870,802,99,98.7,97.2,98.4,,,,865,799,883,815,98,98.3,97.1,97.8,,,
+Ladakh,17,24,9,8,100,100.0,81.8,100,,,,,225,275,303,299,98,96.2,95,92.6,,,,242,299,312,307,98,96.5,94.5,92.7,,,
+Lakshadweep,,,0,,,,,,(NA),NA,NA,NA,19,20,0,,100,100.0,,,,NA,NA,19,20,0,,100,100.0,,,,NA,NA
+Madhya Pradesh,2954,4903,4271,4798,96,97.9,97.9,98.4,,,,,21031,20788,24806,23511,98,97.9,96.6,96.4,,,,23985,25691,29077,28309,97,97.9,96.8,96.7,,,
+Maharashtra,1333,1731,2751,2924,97,98.4,97.9,97.7,,,,,10385,12503,17057,15974,96,96.6,96.7,95,,,,11718,14234,19808,18898,96,96.8,96.9,95.4,,,
+Manipur,75,93,48,10,99,98.9,90.6,100,,,,,826,821,840,872,96,94.8,88.9,95.6,,,,901,914,888,882,96,95.2,89,95.7,,,
+Meghalaya,408,358,314,340,97,100.3,97.5,95,,,,,3523,3643,4274,4321,95,95.0,92.1,94.9,,,,3931,4001,4588,4661,95,95.4,92.4,94.9,,,
+Mizoram,167,192,20,25,80,100.0,100,86.2,,,,,1914,1574,2049,2212,89,99.1,98.2,97,,,,2081,1766,2069,2237,88,99.2,98.2,96.9,,,
+Nagaland,675,527,371,463,100,99.2,99.5,99.4,,,,,2798,3119,3764,3835,99,98.8,98.9,98.3,,,,3473,3646,4135,4298,99,98.9,99,98.4,,,
+Odisha,1067,1004,772,916,98,98.4,95,91.5,,,,,17832,20194,23225,23806,98,99.6,98.2,97.8,,,,18899,21198,23997,24722,98,99.5,98.1,97.6,,,
+Puducherry,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA
+Punjab,,,0,,,,,,,NA,NA,NA,,,0,0,,,,0,NA,NA,,,,0,0,,,,0,NA,NA,
+Rajasthan,2177,2291,2045,2735,98,97.5,94.9,97.3,,,,,13024,14210,17622,17501,93,94.7,94.5,93.5,,,,15201,16501,19667,20236,94,95.1,94.5,94,,,
+Sikkim,,,0,,,,,,(NA),NA,NA,NA,72,81,0,,99,94.2,,,,NA,NA,72,81,0,,99,94.2,,,,NA,NA
+Tamil Nadu,23,1,0,10,100,100.0,,100,,,NA,,591,440,546,546,99,99.5,98.4,98,,,,614,441,546,556,99,99.5,98.4,98.1,,,
+Telangana,3329,2046,1534,1371,99,99.3,98.4,95.3,,,,,5680,5112,6292,5585,97,97.7,96.6,94.4,,,,9009,7158,7826,6956,98,98.1,97,94.6,,,
+Tripura,,1,0,4,,100.0,,100,(NA),,NA,,193,261,278,328,98,98.1,96.5,99.1,,,,193,262,278,332,98,98.1,96.5,99.1,,,
+Uttar Pradesh,332,294,371,437,99,97.4,97.4,99.8,,,,,2990,3619,3788,4023,97,98.0,96.2,97.9,,,,3322,3913,4159,4460,97,98.0,96.3,98.1,,,
+Uttarakhand,,,0,,,,,,,NA,NA,NA,,46,0,,,100.0,,,,NA,NA,,46,0,,,100.0,,,,NA,NA
+West Bengal,,,0,,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA,,,0,,,,,,NA,NA,NA

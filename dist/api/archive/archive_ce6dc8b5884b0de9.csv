@@ -1,0 +1,37 @@
+State_UT,tb_outcome_female_tb_sector_unspecified_treatment_failure_count_among_notified_cohort_report_minus_2__2021,tb_outcome_female_tb_sector_unspecified_treatment_failure_count_among_notified_cohort_report_minus_2__2022,tb_outcome_female_tb_sector_unspecified_treatment_failure_percentage_among_notified_cohort_report_minus_2__2021,tb_outcome_female_tb_sector_unspecified_treatment_failure_percentage_among_notified_cohort_report_minus_2__2022,tb_outcome_male_tb_sector_unspecified_treatment_failure_count_among_notified_cohort_report_minus_2__2021,tb_outcome_male_tb_sector_unspecified_treatment_failure_count_among_notified_cohort_report_minus_2__2022,tb_outcome_male_tb_sector_unspecified_treatment_failure_percentage_among_notified_cohort_report_minus_2__2021,tb_outcome_male_tb_sector_unspecified_treatment_failure_percentage_among_notified_cohort_report_minus_2__2022,tb_outcome_transgender_tb_sector_unspecified_treatment_failure_count_among_notified_cohort_report_minus_2__2021,tb_outcome_transgender_tb_sector_unspecified_treatment_failure_count_among_notified_cohort_report_minus_2__2022,tb_outcome_transgender_tb_sector_unspecified_treatment_failure_percentage_among_notified_cohort_report_minus_2__2021,tb_outcome_transgender_tb_sector_unspecified_treatment_failure_percentage_among_notified_cohort_report_minus_2__2022,tb_outcome_transgender_tb_sector_unspecified_treatment_failure_source_note_among_notified_cohort_report_minus_2__2021,tb_outcome_transgender_tb_sector_unspecified_treatment_failure_source_note_among_notified_cohort_report_minus_2__2022
+Andaman and Nicobar Islands,0,2,0.0,1.2,0,1,0.0,0.4,,,,,NA,NA
+Andhra Pradesh,78,33,0.2,0.2,244,89,0.4,0.2,0,0,0.0,0.0,,
+Arunachal Pradesh,14,7,1.1,0.6,21,16,1.4,1.2,0,0,0.0,0.0,,
+Assam,56,38,0.4,0.3,135,87,0.4,0.4,0,0,0.0,0.0,,
+Bihar,204,187,0.5,0.5,419,329,0.5,0.5,1,0,0.8,0.0,,
+Chandigarh,8,3,0.5,0.2,16,11,0.8,0.7,0,0,0.0,0.0,,
+Chhattisgarh,50,43,0.3,0.4,157,92,0.6,0.5,0,2,0.0,11.1,,
+Dadra and Nagar Haveli and Daman and Diu,0,0,0.0,0.0,3,2,0.5,0.4,,,,,NA,NA
+Delhi,213,168,0.5,0.5,279,220,0.6,0.6,0,0,0.0,0.0,,
+Goa,2,3,0.2,0.4,12,5,0.9,0.6,0,0,0.0,0.0,,
+Gujarat,300,238,0.6,0.6,965,638,1.0,0.9,1,0,1.2,0.0,,
+Haryana,166,120,0.6,0.5,367,275,0.8,0.7,0,0,0.0,0.0,,
+Himachal Pradesh,19,17,0.3,0.3,38,31,0.3,0.4,0,0,0.0,0.0,,
+Jammu and Kashmir,17,15,0.4,0.4,35,34,0.5,0.7,0,0,0.0,0.0,,
+Jharkhand,81,56,0.5,0.4,200,113,0.5,0.4,0,0,0.0,0.0,,
+Karnataka,142,97,0.5,0.4,514,271,0.9,0.7,1,0,1.1,0.0,,
+Kerala,22,39,0.3,0.5,169,92,1.0,0.7,0,0,0.0,0.0,,
+Ladakh,0,1,0.0,0.9,0,1,0.0,0.8,,,,,NA,NA
+Lakshadweep,0,0,0.0,0.0,0,0,0.0,0.0,,,,,NA,NA
+Madhya Pradesh,309,250,0.5,0.5,808,517,0.7,0.6,0,0,0.0,0.0,,
+Maharashtra,427,258,0.5,0.4,732,458,0.6,0.6,1,0,0.5,0.0,,
+Manipur,2,1,0.2,0.2,4,5,0.2,0.5,0,0,0.0,0.0,,
+Meghalaya,11,10,0.5,0.6,22,17,0.7,0.8,0,0,0.0,0.0,,
+Mizoram,4,3,0.3,0.3,4,2,0.2,0.2,0,,0.0,,,NA
+Nagaland,10,9,0.5,0.7,19,17,0.7,0.8,0,0,0.0,0.0,,
+Odisha,47,28,0.3,0.2,133,79,0.4,0.3,0,0,0.0,0.0,,
+Puducherry,5,3,0.9,0.7,17,11,1.7,1.4,0,0,0.0,0.0,,
+Punjab,105,81,0.4,0.4,180,122,0.5,0.5,0,1,0.0,2.4,,
+Rajasthan,281,215,0.5,0.5,737,541,0.7,0.6,2,0,1.4,0.0,,
+Sikkim,5,0,0.9,0.0,3,1,0.4,0.2,,,,,NA,NA
+Tamil Nadu,99,64,0.3,0.3,473,278,0.6,0.6,0,0,0.0,0.0,,
+Telangana,84,73,0.3,0.3,247,153,0.6,0.4,0,0,0.0,0.0,,
+Tripura,3,1,0.4,0.2,15,8,0.7,0.5,,0,,0.0,NA,
+Uttar Pradesh,1094,771,0.6,0.5,2190,1277,0.7,0.6,3,1,0.7,0.6,,
+Uttarakhand,38,40,0.4,0.5,86,64,0.6,0.6,0,0,0.0,0.0,,
+West Bengal,188,131,0.5,0.5,443,335,0.6,0.6,1,1,1.4,4.3,,

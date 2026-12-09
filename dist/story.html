@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head><meta name="robots" content="noindex,nofollow"><style>[data-preview-hidden]{display:none!important}a[data-preview-pdf]{color:inherit;text-decoration:none;cursor:help}</style><script>
+(()=>{/* Preview: hide data downloads, keep chart images, neutralise links to source PDFs. */
+const DATA=/\b(download|export)\b/i, IMAGE=/\b(svg|png|image)\b/i;
+const oc=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&!/\.(svg|png)$/i.test(this.getAttribute('download')||''))return;return oc.call(this)};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&!/\.(svg|png)$/i.test(a.getAttribute('download')||a.getAttribute('href')||'')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function sweep(root){
+ for(const el of root.querySelectorAll?root.querySelectorAll('a,button'):[]){
+  const t=(el.textContent||'').trim(),h=el.getAttribute('href')||'';
+  if(el.closest('nav,header')&&!/\.(csv|zip|xlsx|tsv)/i.test(h))continue;
+  if(el.tagName==='A'&&/(^|\/)sources\/[^#]*\.pdf/i.test(decodeURI(h))){el.removeAttribute('href');el.setAttribute('data-preview-pdf','');el.title='Source PDFs are not included in this preview';continue}
+  const dataLink=/(^|\/)(downloads)\//.test(h)||/\.(csv|zip|xlsx|tsv)(\?|#|$)/i.test(h)||(el.hasAttribute('download')&&!/\.(svg|png)$/i.test(el.getAttribute('download')||h));
+  if(dataLink||(DATA.test(t)&&!IMAGE.test(t)))el.setAttribute('data-preview-hidden','');
+ }}
+const go=()=>{sweep(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){sweep(n.parentNode||n)}}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<meta charset="utf-8"><script>
+const legacyStory = new URLSearchParams(location.search);
+if (['state','year','embed'].some(key => legacyStory.has(key)) ||
+    ['#burden','#notifications','#private-share','#testing','#treatment','#sectors','#children','#targets'].includes(location.hash)) {
+  location.replace('story-explorer.html' + location.search + location.hash);
+}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TB in India, in 14 charts · India TB Data</title>
+<meta name="description" content="What 23 years of India TB Reports tell us: how many people fall ill, how many are found, how treatment has changed, and who is left behind.">
+<style>
+.viz-root{color-scheme:light;--bar-ink:white;--page:#f8f7f3;--surface:#fff;--ink:#172e3e;--ink2:#4c616b;--grid:#dce1e2;--axis:#9caeb5;--ring:#ced7d9;--s1:#215372;--s2:#ac3341;--s3:#58817e;--s4:#bd8328;--s7:#765b89;--s8:#b23845;--neutral:#88949b;--faint:#dbe0e2;--band:#dce9ec;--up:#386957}
+*{box-sizing:border-box}
+html,body{margin:0}
+body.viz-root{background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--ring);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.theme{background:none;border:1px solid var(--ring);color:var(--ink2);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding:56px 0 28px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px}
+.lede{font-size:19px;color:var(--ink2);max-width:640px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ring);border:1px solid var(--ring);border-radius:10px;overflow:hidden;margin:34px 0 8px}
+.tile{background:var(--surface);padding:18px 16px}
+.tile b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.tile span{display:block;font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.35}
+.tile small{display:block;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0;padding:0;list-style:none;font-size:14px}
+.toc a{color:var(--ink2);text-underline-offset:3px}
+section.chapter{padding:40px 0 4px}
+.chapter-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--s1);margin:0 0 6px}
+h2{font-size:28px;letter-spacing:-.02em;line-height:1.15;margin:0 0 10px}
+.prose{font-size:17px;max-width:680px;margin:0 0 18px}
+.prose b{font-weight:650}
+figure.card{margin:0 0 30px;background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:20px 22px 14px}
+.card h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 4px}
+.card .sub{font-size:15px;color:var(--ink2);margin:0 0 10px;line-height:1.4}
+.tabs{display:flex;gap:2px;margin:0 0 6px}
+.tabs button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--ring);background:transparent;color:var(--ink2);cursor:pointer}
+.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.plot{position:relative;width:100%}
+.plot svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--ink2);margin:2px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.line{height:3px;border-radius:2px;vertical-align:3px;width:14px}
+.tablewrap{max-height:420px;overflow:auto;border:1px solid var(--ring);border-radius:6px}
+table.data{border-collapse:collapse;width:100%;font-size:13.5px}
+table.data th,table.data td{padding:6px 10px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data thead th{position:sticky;top:0;background:var(--surface);color:var(--ink2);font-weight:600}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;border-top:1px solid var(--grid);margin-top:10px;padding-top:9px;font-size:12.5px;color:var(--ink2);line-height:1.45}
+figcaption .src{flex:1 1 420px}
+figcaption a,figcaption button.dl{color:var(--ink2);text-underline-offset:2px;font:inherit;font-size:12.5px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.tip{position:fixed;pointer-events:none;z-index:10;background:var(--surface);color:var(--ink);border:1px solid var(--ring);box-shadow:0 4px 14px rgba(0,0,0,.14);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:260px}
+.tip b{font-weight:650}
+.tip .row{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.tip .row span:first-child{display:flex;align-items:center;gap:6px}
+.tip i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.takeaways{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:22px 24px;margin:6px 0 30px}
+.takeaways ol{margin:8px 0 0;padding-left:22px;font-size:17px}
+.takeaways li{margin:6px 0}
+footer.end{color:var(--ink2);font-size:13.5px;padding:10px 0 60px}
+footer.end a{color:var(--ink2)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.ax text{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+.lab{font-size:12.5px;fill:var(--ink)}
+.lab2{font-size:12px;fill:var(--ink2)}
+.lab,.lab2{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+@media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:25px}figure.card{padding:16px 14px 12px}.card h3{font-size:18px}h2{font-size:24px}.prose{font-size:16px}}
+
+.wrap{max-width:920px;padding:0 clamp(16px,4vw,36px)}
+.hero{padding:42px 0 34px;border-bottom:1px solid var(--axis)}
+.kicker,.chapter-label{font:700 12px/1.45 Arial,sans-serif;letter-spacing:.11em;color:#9e2d38}
+h1,h2,.card h3,.tile b{font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+h1{font-size:clamp(38px,6.1vw,66px);max-width:780px;font-weight:normal;line-height:1.04}
+.lede{font:19px/1.55 Georgia,serif;color:var(--ink);max-width:690px}
+.tiles{background:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--axis);border-radius:0;gap:0}
+.tile{background:none;padding:17px 14px;border-right:1px solid var(--ring)}.tile:last-child{border:0}.tile b{font-weight:normal;font-size:clamp(24px,3.8vw,38px)}.tile small{font-size:12px}
+.toc a,.modebar a,footer a,figcaption a{color:var(--ink);text-underline-offset:3px}
+.modebar{display:flex;flex-wrap:wrap;gap:8px 18px;font:600 14px/1.5 Arial,sans-serif;margin:20px 0 0}.modebar [aria-current]{color:#96303b;border-bottom:2px solid #ac3341}
+section.chapter{padding:46px 0 0}h2{font-size:clamp(28px,4vw,41px);font-weight:normal;line-height:1.12;letter-spacing:-.03em}
+.prose{font:18px/1.52 Georgia,serif;color:#304853}
+figure.card{position:relative;margin:20px 0 32px;padding:22px clamp(14px,3vw,30px) 15px;border:0;border-top:1px solid var(--axis);border-bottom:1px solid var(--ring);border-radius:0}
+figure.card:before{content:'';position:absolute;top:-2px;left:0;width:42px;height:4px;background:var(--s2)}
+.card h3{font-size:clamp(22px,3vw,31px);line-height:1.14;font-weight:normal;letter-spacing:-.026em}
+.card .sub{margin:7px 0 13px}.tabs{gap:0;margin-bottom:12px}
+.tabs button,.tabs button:first-child,.tabs button:last-child{border-radius:0}
+.tabs button.rank-toggle{margin-left:auto;border:0;text-decoration:underline;text-underline-offset:3px;font-size:12px}.tabs button:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #a4353d;outline-offset:3px}
+.legend{font:13px/1.5 Arial,sans-serif}.legend[hidden]{display:none}
+figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;font:13px/1.52 Arial,sans-serif}figcaption .src{display:block;flex:0 1 auto}.chart-actions{display:block;flex:1 1 auto;text-align:right}.chart-actions:has(details[open]){flex-basis:100%;text-align:left}.chart-actions details p{margin:8px 0}.receipts .tools{margin-top:8px}.receipts .tools a{display:inline}.chart-actions summary{cursor:pointer;color:var(--ink)}.receipts a{display:block;margin:4px 0}
+.takeaways{border-radius:0}footer.end{border-top:1px solid var(--axis);padding:24px 0 44px}
+.brand{font-family:Georgia,serif}.ax text,.lab,.lab2{font-family:Arial,sans-serif}.ax text{font-size:11.5px}
+@media(max-width:640px){.hero{padding:28px 0}.tiles .tile:nth-child(2){border-right:0}.tile:nth-child(-n+2){border-bottom:1px solid var(--ring)}figure.card{margin:18px 0 26px}.card .sub{font-size:14px}.toc{gap:8px 14px}.modebar{margin-top:14px}}
+@media print{.modebar,.tabs,.chart-actions,header nav,.toc{display:none}figure.card{break-inside:avoid}}
+.modebar .theme{margin-left:auto;border:0;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--bar-ink:#17262e;--page:#17262e;--surface:#20343f;--ink:#eef3f4;--ink2:#bdd0d6;--grid:#425761;--axis:#6c838d;--ring:#475c65;--s1:#76adc8;--s2:#ed8991;--s3:#82afa5;--s4:#dcc187;--s7:#ad99c2;--s8:#e1838e;--faint:#52626e;--neutral:#93a5b0;--band:#394f5b}
+:root[data-theme="dark"] :is(.kicker,.chapter-label,.modebar [aria-current]){color:#ed8991}:root[data-theme="dark"] .prose{color:var(--ink2)}
+</style>
+<link rel="stylesheet" href="release-theme.css"></head>
+<body class="viz-root" data-source-base="sources">
+<header class="tb-masthead"><div class="tb-mast-inner"><a class="tb-wordmark" href="index.html"><i aria-hidden="true"></i>India TB Data</a><nav aria-label="Main navigation"><a href="story.html" aria-current="page">Story</a><a href="policy.html">States</a><a href="indicators.html">Measures</a><a href="download.html">Download</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap"><nav class="modebar" aria-label="Story views"><span aria-current="page">National story</span><a href="story-explorer.html">Explore by state and year</a></nav>
+<section class="hero">
+<p class="kicker">India TB Reports 2002–2024 · in 14 charts</p>
+<h1>What two decades of India's TB reports tell us</h1>
+<p class="lede">In 2023, India recorded 25.5 lakh TB notifications. How close was that to the estimated number who fell ill? And what happened to people after diagnosis?</p>
+<div class="tiles" role="list">
+<div class="tile" role="listitem"><b>25.5 lakh</b><span>people notified with TB in 2023</span><small>about 7,000 a day</small></div>
+<div class="tile" role="listitem"><b>27.8 lakh</b><span>people estimated to have fallen ill</span><small>range 24.0–33.3 lakh</small></div>
+<div class="tile" role="listitem"><b>3.2 lakh</b><span>estimated TB deaths in 2023</span><small>about 880 a day</small></div>
+<div class="tile" role="listitem"><b>2.44 crore</b><span>presumptive TB examinations in 2023</span><small>double the 2018 number</small></div>
+</div>
+<ul class="toc"><li><a href="#ch1">1 · How big is the problem?</a></li><li><a href="#ch2">2 · Finding TB</a></li><li><a href="#ch3">3 · Treating TB</a></li><li><a href="#ch4">4 · Who and where</a></li><li><a href="#ch5">5 · Beyond the diagnosis</a></li><li><a href="#ch6">6 · Are we on track?</a></li></ul>
+</section>
+
+<section class="chapter" id="ch1">
+<p class="chapter-label">1 · How big is the problem?</p>
+<h2>How many cases reached the programme?</h2>
+<p class="prose">In 2001 the national programme registered under 5 lakh patients, because it covered only part of the country. By 2023, notifications included reports from public and private providers across India.</p>
+<div id="c-long"></div>
+<p class="prose">India estimates how many people develop TB each year. In 2023 the notification count was below the middle estimate and inside the model’s uncertainty range.</p>
+<div id="c-gap"></div>
+</section>
+
+<section class="chapter" id="ch2">
+<p class="chapter-label">2 · Finding TB</p>
+<h2>More testing, and private doctors joining in</h2>
+<p class="prose">The 2024 report records 2.44 crore presumptive TB examinations in 2023, about 67,000 a day.</p>
+<div id="c-tests"></div>
+<p class="prose">Two annual totals give a different view of testing. In 2023 there were 10.5 notifications for every 100 reported examinations.</p>
+<div id="c-yield"></div>
+<p class="prose">Private providers accounted for about a third of notifications in 2023. Their share varied by state.</p>
+<div id="c-sector"></div>
+<div id="c-privstate"></div>
+</section>
+
+<section class="chapter" id="ch3">
+<p class="chapter-label">3 · Treating TB</p>
+<h2>What happened after a TB diagnosis?</h2>
+<p class="prose">The reports count treatment as successful when a patient was cured or completed treatment. They also show deaths, loss to follow-up and gaps in the outcome record.</p>
+<div id="c-outcomes"></div>
+<p class="prose">In the 2017 private-sector cohort, 58% of patients were recorded as not evaluated. Changes in outcome recording affect how the success figures read.</p>
+<div id="c-pubpriv"></div>
+<p class="prose">The reports describe different patient groups over time. Within each group, the charts track deaths, loss to follow-up and treatment failure.</p>
+<div id="c-adverse"></div>
+</section>
+
+<section class="chapter" id="ch4">
+<p class="chapter-label">4 · Who and where</p>
+<h2>Men, children and very different states</h2>
+<div id="c-sex"></div>
+<div id="c-child"></div>
+<p class="prose">A notification rate counts patients reported per lakh population. A low rate can reflect fewer cases or more missed cases.</p>
+<div id="c-states"></div>
+</section>
+
+<section class="chapter" id="ch5">
+<p class="chapter-label">5 · Beyond the diagnosis</p>
+<h2>How many eligible people received each service?</h2>
+<p class="prose">The report tracks different groups for each service, from notified patients to eligible household contacts.</p>
+<div id="c-cascade"></div>
+</section>
+
+<section class="chapter" id="ch6">
+<p class="chapter-label">6 · Are we on track?</p>
+<h2>How far had India progressed by 2023?</h2>
+<p class="prose">The report compares reductions in the estimated incidence and mortality rates with the programme’s 2025 targets. Its latest estimates describe 2023.</p>
+<div id="c-targets"></div>
+
+</section>
+</main>
+<footer class="end"><div class="wrap">
+<p>Source figures come from the Central TB Division’s annual reports, 2002–2024. Each chart links to its PDF pages and identifies calculated measures. Notifications are dated by reporting period. Treatment outcomes are dated by patient cohort.</p>
+<small class="tb-number-key">1 lakh = 100,000 (100K).</small> One crore equals 100 lakh.<p>Built from the India TB Data release. Estimates come from India's in-country model (India TB Report 2024, Table 2), which differs from WHO's after 2020.</p>
+</div></footer>
+<div class="tip" id="tip" hidden></div>
+
+<script src="reveal.js"></script><script>
+'use strict';
+/* story-data-start */
+const D={"reg":[[2001,471658],[2002,622873],[2003,906472],[2004,1187353],[2005,1293083],[2006,1397498],[2007,1475587],[2008,1517333],[2009,1533309],[2010,1522147],[2011,1515872],[2012,1467585],[2013,1416014],[2014,1443942],[2015,1423181]],"notif":[[2016,1754957],[2017,1827959],[2018,2155894],[2019,2404815],[2020,1805670],[2021,2135830],[2022,2422121],[2023,2552257]],"micro":[[2005,5685220],[2006,6224636],[2007,6485404],[2008,6817390],[2009,7247895],[2010,7550522],[2011,7875158],[2012,7867194],[2013,8121514],[2014,8783551],[2015,9132306]],"tests":[[2018,12161676],[2019,13358409],[2020,9277747],[2021,10663199],[2022,18035463],[2023,24398662]],"succPub":[[2017,79],[2018,84],[2019,83],[2020,83],[2021,85],[2022,86.9]],"succPriv":[[2017,35],[2018,71],[2019,79],[2020,82],[2021,86.7],[2022,89.5]],"nePriv":[[2017,57.8],[2018,22],[2019,12.1],[2020,4.1],[2021,1.3],[2022,0.6]],"male":[[2018,1372752],[2019,1511309],[2020,1113462],[2021,1298069],[2022,1472190],[2023,1550394]],"female":[[2018,781466],[2019,891210],[2020,691238],[2021,836836],[2022,948455],[2023,1000904]],"trans":[[2018,1676],[2019,2296],[2020,970],[2021,925],[2022,1021],[2023,959]],"childA":[[2005,59846],[2006,64697],[2007,73430],[2008,79779],[2009,86532],[2010,85756],[2011,84064],[2012,81489],[2013,63919],[2014,72307],[2016,76475]],"childB":[[2018,133059],[2019,151286],[2020,102090],[2021,118232],[2022,135921],[2023,143174]],"childShareB":[[2018,6.2],[2019,6.3],[2020,5.7],[2021,5.5],[2022,5.6],[2023,5.6]],"died":{"a":[[2003,4.7],[2004,4],[2005,4.5],[2006,4.6],[2007,4.5],[2008,4.4],[2009,4.3],[2010,4.2],[2011,4],[2012,4],[2013,4],[2014,4]],"b":[[2015,4],[2016,4]],"c":[[2018,4],[2019,3.9],[2020,4.3],[2021,4.2],[2022,3.6]]},"ltfu":{"a":[[2003,6.2],[2004,7],[2005,6.9],[2006,6.4],[2007,6],[2008,5.7],[2009,5.6],[2010,5.5],[2011,5],[2012,6],[2013,6],[2014,5]],"b":[[2015,5],[2016,4]],"c":[[2018,4],[2019,3.5],[2020,2.9],[2021,2.6],[2022,2.1]]},"failed":{"a":[[2003,2.5],[2004,2],[2005,2.4],[2006,2.3],[2007,2],[2008,2],[2009,2],[2010,1.9],[2011,2],[2012,2],[2013,2],[2014,2]],"b":[[2015,1],[2016,1]],"c":[[2018,1],[2019,0.6],[2020,0.5],[2021,0.5],[2022,0.5]]},"pub":[[2016,1424771],[2017,1444175],[2018,1613504],[2019,1725920],[2020,1249088],[2021,1446701],[2022,1688427],[2023,1707878]],"priv":[[2016,330186],[2017,383784],[2018,542390],[2019,678895],[2020,556582],[2021,689129],[2022,733694],[2023,844379]],"incMid":[[2015,3130911],[2016,3016415],[2017,2934033],[2018,2852054],[2019,2798131],[2020,2747372],[2021,2814718],[2022,2820169],[2023,2779656]],"incLo":[[2015,2412330],[2016,2586191],[2017,2627359],[2018,2559142],[2019,2516182],[2020,2404510],[2021,2477614],[2022,2468204],[2023,2396601]],"incHi":[[2015,3994897],[2016,3553752],[2017,3301186],[2018,3206778],[2019,3166860],[2020,3162235],[2021,3281255],[2022,3353302],[2023,3325596]],"outcomes":[[2018,81,4,1,4,1,10],[2019,82,3.9,1.2,3.5,0.6,9],[2020,83,4.3,1.5,2.9,0.5,2.5],[2021,85.5,4.2,1.4,2.6,0.5,1],[2022,87.6,3.6,1.4,2.1,0.5,0.4]],"rate":{"Andaman and Nicobar Islands":142.8,"Andhra Pradesh":167.3,"Arunachal Pradesh":100.8,"Assam":142.7,"Bihar":141.8,"Chandigarh":556.4,"Chhattisgarh":129,"Dadra and Nagar Haveli and Daman and Diu":132.7,"Delhi":507.2,"Goa":132.7,"Gujarat":199.5,"Haryana":260.8,"Himachal Pradesh":202.9,"Jammu and Kashmir":77.6,"Jharkhand":148,"Karnataka":110.6,"Kerala":61.5,"Ladakh":122.5,"Lakshadweep":9,"Madhya Pradesh":209,"Maharashtra":175.9,"Manipur":69.4,"Meghalaya":126.1,"Mizoram":172.3,"Nagaland":204.1,"Odisha":130.5,"Puducherry":263.5,"Punjab":180.6,"Rajasthan":203.8,"Sikkim":206.4,"Tamil Nadu":125.3,"Telangana":184.5,"Tripura":83.5,"Uttar Pradesh":260.1,"Uttarakhand":220.9,"West Bengal":100.3},"privShare":{"Andaman and Nicobar Islands":4.5,"Andhra Pradesh":34.2,"Arunachal Pradesh":12.5,"Assam":24.6,"Bihar":55.0,"Chandigarh":14.0,"Chhattisgarh":34.0,"Dadra and Nagar Haveli and Daman and Diu":9.2,"Delhi":25.7,"Goa":16.7,"Gujarat":33.0,"Haryana":33.4,"Himachal Pradesh":9.8,"Jammu and Kashmir":16.8,"Jharkhand":23.9,"Karnataka":28.8,"Kerala":30.4,"Ladakh":2.5,"Lakshadweep":null,"Madhya Pradesh":30.5,"Maharashtra":45.3,"Manipur":38.2,"Meghalaya":17.4,"Mizoram":19.3,"Nagaland":17.1,"Odisha":16.2,"Puducherry":2.6,"Punjab":23.4,"Rajasthan":25.2,"Sikkim":6.7,"Tamil Nadu":24.3,"Telangana":33.5,"Tripura":5.9,"Uttar Pradesh":35.3,"Uttarakhand":23.8,"West Bengal":27.3},"cascade":[["Known HIV status",2420091,2552257,"of notified patients"],["Known diabetes status",2361944,2552257,"of notified patients"],["Drug-resistant TB patients started on treatment",58524,63929,"of diagnosed MDR/RR-TB patients"],["Ni-kshay Poshan payment received at least once",1875510,2462550,"of eligible beneficiaries"],["Household contacts given preventive treatment",1027471,3603504,"of eligible household contacts"]]};
+const STORY_SOURCES={"c-long":[{"file":"2002 - India TB Report.pdf","report":2002,"table":"PERF","page":43},{"file":"2003 - India TB Report.pdf","report":2003,"table":"PERF","page":54},{"file":"2004 - India TB Report.pdf","report":2004,"table":"PERF","page":55},{"file":"2005 - India TB Report.pdf","report":2005,"table":"PERF","page":58},{"file":"2006 - India TB Report.pdf","report":2006,"table":"PERF","page":54},{"file":"2006 - India TB Report.pdf","report":2006,"table":"PERF","page":56},{"file":"2007 - India TB Report.pdf","report":2007,"table":"PERF","page":77},{"file":"2008 - India TB Report.pdf","report":2008,"table":"PERF","page":78},{"file":"2009 - India TB Report.pdf","report":2009,"table":"PERF","page":104},{"file":"2009 - India TB Report.pdf","report":2009,"table":"PERF","page":106},{"file":"2010 - India TB Report.pdf","report":2010,"table":"PERF","page":120},{"file":"2011 - India TB Report.pdf","report":2011,"table":"PERF","page":136},{"file":"2011 - India TB Report.pdf","report":2011,"table":"PERF","page":137},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":130},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":131},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":132},{"file":"2013 - India TB Report.pdf","report":2013,"table":"PERF","page":140},{"file":"2013 - India TB Report.pdf","report":2013,"table":"PERF","page":141},{"file":"2014 - India TB Report.pdf","report":2014,"table":"PERF","page":90},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P1","page":66},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P1","page":67},{"file":"2016 - India TB Report - Part 2.pdf","report":2016,"table":"1","page":59},{"file":"2016 - India TB Report - Part 2.pdf","report":2016,"table":"1","page":60},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":123},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":124},{"file":"2018 - India TB Report.pdf","report":2018,"table":"1a","page":128},{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.2","page":204},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.2","page":213},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.2","page":89},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.2","page":214},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188}],"c-gap":[{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":123},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":124},{"file":"2018 - India TB Report.pdf","report":2018,"table":"1a","page":128},{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.2","page":204},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.2","page":213},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.2","page":89},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.2","page":214},{"file":"2024 - India TB Report.pdf","report":2024,"table":"2","page":44},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188}],"c-tests":[{"file":"2006 - India TB Report.pdf","report":2006,"table":"PERF","page":54},{"file":"2006 - India TB Report.pdf","report":2006,"table":"PERF","page":56},{"file":"2007 - India TB Report.pdf","report":2007,"table":"PERF","page":77},{"file":"2008 - India TB Report.pdf","report":2008,"table":"PERF","page":78},{"file":"2009 - India TB Report.pdf","report":2009,"table":"PERF","page":104},{"file":"2009 - India TB Report.pdf","report":2009,"table":"PERF","page":106},{"file":"2010 - India TB Report.pdf","report":2010,"table":"PERF","page":120},{"file":"2011 - India TB Report.pdf","report":2011,"table":"PERF","page":136},{"file":"2011 - India TB Report.pdf","report":2011,"table":"PERF","page":137},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":130},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":131},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":132},{"file":"2013 - India TB Report.pdf","report":2013,"table":"PERF","page":140},{"file":"2013 - India TB Report.pdf","report":2013,"table":"PERF","page":141},{"file":"2014 - India TB Report.pdf","report":2014,"table":"PERF","page":90},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P1","page":66},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P1","page":67},{"file":"2016 - India TB Report - Part 2.pdf","report":2016,"table":"1","page":59},{"file":"2016 - India TB Report - Part 2.pdf","report":2016,"table":"1","page":60},{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.1","page":203},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.1","page":210},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.1","page":88},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.1","page":212},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.1","page":186}],"c-yield":[{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":123},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":124},{"file":"2018 - India TB Report.pdf","report":2018,"table":"1a","page":128},{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.1","page":203},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.2","page":204},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.1","page":210},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.2","page":213},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.1","page":88},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.2","page":89},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.1","page":212},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.2","page":214},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.1","page":186},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188}],"c-sector":[{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":123},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":124},{"file":"2018 - India TB Report.pdf","report":2018,"table":"1a","page":128},{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.2","page":204},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.2","page":213},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.2","page":89},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.2","page":214},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188}],"c-privstate":[{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":187},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188}],"c-outcomes":[{"file":"2020 - India TB Report.pdf","report":2020,"table":"3.3","page":225},{"file":"2021 - India TB Report.pdf","report":2021,"table":"3.3","page":256},{"file":"2022 - India TB Report.pdf","report":2022,"table":"3.3","page":102},{"file":"2023 - India TB Report.pdf","report":2023,"table":"3.3","page":252},{"file":"2024 - India TB Report.pdf","report":2024,"table":"3.3","page":223}],"c-pubpriv":[{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.4.a","page":173},{"file":"2020 - India TB Report.pdf","report":2020,"table":"3.1","page":221},{"file":"2020 - India TB Report.pdf","report":2020,"table":"3.2","page":223},{"file":"2021 - India TB Report.pdf","report":2021,"table":"3.1","page":251},{"file":"2021 - India TB Report.pdf","report":2021,"table":"3.2","page":253},{"file":"2022 - India TB Report.pdf","report":2022,"table":"3.1","page":100},{"file":"2022 - India TB Report.pdf","report":2022,"table":"3.2","page":101},{"file":"2023 - India TB Report.pdf","report":2023,"table":"3.1","page":248},{"file":"2023 - India TB Report.pdf","report":2023,"table":"3.2","page":250},{"file":"2024 - India TB Report.pdf","report":2024,"table":"3.1","page":219},{"file":"2024 - India TB Report.pdf","report":2024,"table":"3.2","page":221}],"c-adverse":[{"file":"2005 - India TB Report.pdf","report":2005,"table":"NEW","page":59},{"file":"2006 - India TB Report.pdf","report":2006,"table":"NEW","page":57},{"file":"2007 - India TB Report.pdf","report":2007,"table":"NEW","page":81},{"file":"2008 - India TB Report.pdf","report":2008,"table":"NEW","page":82},{"file":"2009 - India TB Report.pdf","report":2009,"table":"NEW","page":108},{"file":"2010 - India TB Report.pdf","report":2010,"table":"NEW","page":124},{"file":"2011 - India TB Report.pdf","report":2011,"table":"NEW","page":138},{"file":"2012 - India TB Report.pdf","report":2012,"table":"NEW","page":134},{"file":"2013 - India TB Report.pdf","report":2013,"table":"NEW","page":143},{"file":"2014 - India TB Report.pdf","report":2014,"table":"NEW","page":96},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P3","page":69},{"file":"2016 - India TB Report - Part 3.pdf","report":2016,"table":"3","page":2},{"file":"2017 - India TB Report.pdf","report":2017,"table":"2a","page":125},{"file":"2018 - India TB Report.pdf","report":2018,"table":"2ai","page":157},{"file":"2020 - India TB Report.pdf","report":2020,"table":"3.3","page":225},{"file":"2021 - India TB Report.pdf","report":2021,"table":"3.3","page":256},{"file":"2022 - India TB Report.pdf","report":2022,"table":"3.3","page":102},{"file":"2023 - India TB Report.pdf","report":2023,"table":"3.3","page":252},{"file":"2024 - India TB Report.pdf","report":2024,"table":"3.3","page":223}],"c-sex":[{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.3","page":205},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.7","page":224},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.7","page":93},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.6","page":222},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.7","page":198}],"c-child":[{"file":"2006 - India TB Report.pdf","report":2006,"table":"PERF","page":54},{"file":"2006 - India TB Report.pdf","report":2006,"table":"PERF","page":56},{"file":"2007 - India TB Report.pdf","report":2007,"table":"PERF","page":79},{"file":"2008 - India TB Report.pdf","report":2008,"table":"PERF","page":80},{"file":"2009 - India TB Report.pdf","report":2009,"table":"PERF","page":104},{"file":"2009 - India TB Report.pdf","report":2009,"table":"PERF","page":106},{"file":"2010 - India TB Report.pdf","report":2010,"table":"PERF","page":122},{"file":"2011 - India TB Report.pdf","report":2011,"table":"PERF","page":136},{"file":"2011 - India TB Report.pdf","report":2011,"table":"PERF","page":137},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":130},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":131},{"file":"2012 - India TB Report.pdf","report":2012,"table":"PERF","page":132},{"file":"2013 - India TB Report.pdf","report":2013,"table":"PERF","page":140},{"file":"2013 - India TB Report.pdf","report":2013,"table":"PERF","page":141},{"file":"2014 - India TB Report.pdf","report":2014,"table":"PERF","page":92},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P1","page":66},{"file":"2015 - India TB Report.pdf","report":2015,"table":"P1","page":67},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":123},{"file":"2017 - India TB Report.pdf","report":2017,"table":"1","page":124},{"file":"2019 - India TB Report.pdf","report":2019,"table":"1.1","page":168},{"file":"2020 - India TB Report.pdf","report":2020,"table":"1.2","page":204},{"file":"2021 - India TB Report.pdf","report":2021,"table":"1.5","page":220},{"file":"2022 - India TB Report.pdf","report":2022,"table":"1.5","page":91},{"file":"2023 - India TB Report.pdf","report":2023,"table":"1.4","page":218},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.5","page":194}],"c-states":[{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":187},{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188}],"c-cascade":[{"file":"2024 - India TB Report.pdf","report":2024,"table":"1.2","page":188},{"file":"2024 - India TB Report.pdf","report":2024,"table":"2.1","page":199},{"file":"2024 - India TB Report.pdf","report":2024,"table":"2.10","page":212},{"file":"2024 - India TB Report.pdf","report":2024,"table":"4.7","page":262},{"file":"2024 - India TB Report.pdf","report":2024,"table":"4.9","page":266},{"file":"2024 - India TB Report.pdf","report":2024,"table":"7.4","page":290},{"file":"2024 - India TB Report.pdf","report":2024,"table":"9","page":309}],"c-targets":[{"file":"2024 - India TB Report.pdf","report":2024,"table":"National Strategic Plan targets","page":31},{"file":"2024 - India TB Report.pdf","report":2024,"table":"2","page":44}]};
+const OUTCOME_RECORDS=[{"year":2020,"table":"3.3","sector":"all","scope":"Public and private providers · all notified patients","segment":"all_all_notified","cohort":2018,"area":"India","printedArea":"India","qualifier":"","scopeType":"national","denominator":2049517,"outcomes":{"died":{"raw":"73382 (4%)","code":"TB_A2020_3_3_C06","page":"225","count":73382,"percent":4,"basis":"printed"},"ltfu":{"raw":"81042 (4%)","code":"TB_A2020_3_3_C08","page":"225","count":81042,"percent":4,"basis":"printed"},"not_evaluated":{"raw":"199817 (10%)","code":"TB_A2020_3_3_C10","page":"225","count":199817,"percent":10,"basis":"printed"},"other":{"raw":"16616 (1%)","code":"TB_A2020_3_3_C09","page":"225","count":16616,"percent":1,"basis":"printed","components":"Regimen change"},"failed":{"raw":"13644 (1%)","code":"TB_A2020_3_3_C07","page":"225","count":13644,"percent":1,"basis":"printed"},"success":{"raw":"1665016 (81%)","code":"TB_A2020_3_3_C05","page":"225","count":1665016,"percent":81,"basis":"printed"}},"source":{"file":"2020 - India TB Report.pdf","page":"225","table":"3.3","row":"19","csv":"cleaned/2020/annexure/tables/T3.3.csv"},"sumPercent":101.0,"complete":true,"availableCategories":["died","ltfu","not_evaluated","other","failed","success"],"denominatorNote":"The printed Not evaluated footnote includes pre-treatment loss to follow-up.","sumCount":2049517,"countResidual":0,"residualPercent":0.0},{"year":2021,"table":"3.3","sector":"all","scope":"Public and private providers · all notified patients","segment":"all_all_notified","cohort":2019,"area":"India","printedArea":"India","qualifier":"","scopeType":"national","denominator":2328338,"outcomes":{"died":{"raw":"89823 (3.9%)","code":"TB_A2021_3_3_C06","page":"256","count":89823,"percent":3.9,"basis":"printed"},"ltfu":{"raw":"81306 (3.5%)","code":"TB_A2021_3_3_C07","page":"256","count":81306,"percent":3.5,"basis":"printed"},"not_evaluated":{"raw":"210339 (9.0%)","code":"TB_A2021_3_3_C10","page":"256","count":210339,"percent":9,"basis":"printed"},"other":{"raw":"27169 (1.2%)","code":"TB_A2021_3_3_C09","page":"256","count":27169,"percent":1.2,"basis":"printed","components":"Regimen change"},"failed":{"raw":"13781 (0.6%)","code":"TB_A2021_3_3_C08","page":"256","count":13781,"percent":0.6,"basis":"printed"},"success":{"raw":"1905920 (82%)","code":"TB_A2021_3_3_C05","page":"256","count":1905920,"percent":82,"basis":"printed"}},"source":{"file":"2021 - India TB Report.pdf","page":"256","table":"3.3","row":"6","csv":"cleaned/2021/annexure/tables/T3.3.csv"},"sumPercent":100.2,"complete":true,"availableCategories":["died","ltfu","not_evaluated","other","failed","success"],"sumCount":2328338,"countResidual":0,"residualPercent":0.0},{"year":2022,"table":"3.3","sector":"all","scope":"Public and private providers · all notified patients","segment":"all_all_notified","cohort":2020,"area":"India","printedArea":"INDIA","qualifier":"","scopeType":"national","denominator":1751437,"outcomes":{"died":{"raw":"76002 (4.3%)","code":"TB_A2022_3_3_C06","page":"102","count":76002,"percent":4.3,"basis":"printed"},"ltfu":{"raw":"51138 (2.9%)","code":"TB_A2022_3_3_C07","page":"102","count":51138,"percent":2.9,"basis":"printed"},"not_evaluated":{"raw":"43841 (2.5%)","code":"TB_A2022_3_3_C10","page":"102","count":43841,"percent":2.5,"basis":"printed"},"other":{"raw":"26669 (1.5%)","code":"TB_A2022_3_3_C09","page":"102","count":26669,"percent":1.5,"basis":"printed","components":"Regimen change"},"failed":{"raw":"9202 (0.5%)","code":"TB_A2022_3_3_C08","page":"102","count":9202,"percent":0.5,"basis":"printed"},"success":{"raw":"1451867 (83%)","code":"TB_A2022_3_3_C05","page":"102","count":1451867,"percent":83,"basis":"printed"}},"source":{"file":"2022 - India TB Report.pdf","page":"102","table":"3.3","row":"38","csv":"cleaned/2022/annexure/tables/T3.3.csv"},"sumPercent":94.7,"complete":true,"availableCategories":["died","ltfu","not_evaluated","other","failed","success"],"denominatorNote":"The listed outcome counts account for fewer patients than the notified denominator. The unrepresented remainder is shown without assigning a clinical outcome.","sumCount":1658719,"countResidual":92718,"residualPercent":5.293824442443547},{"year":2023,"table":"3.3","sector":"all","scope":"Public and private providers · all notified patients","segment":"all_all_notified","cohort":2021,"area":"India","printedArea":"India","qualifier":"","scopeType":"national","denominator":2082444,"outcomes":{"died":{"raw":"88060 (4.2)","code":"TB_A2023_3_3_C05","page":"252","count":88060,"percent":4.2,"basis":"printed"},"ltfu":{"raw":"54127 (2.6)","code":"TB_A2023_3_3_C06","page":"252","count":54127,"percent":2.6,"basis":"printed"},"not_evaluated":{"raw":"21155 (1)","code":"TB_A2023_3_3_C09","page":"252","count":21155,"percent":1,"basis":"printed"},"other":{"raw":"30147 (1.4)","code":"TB_A2023_3_3_C08","page":"252","count":30147,"percent":1.4,"basis":"printed","components":"Regimen change"},"failed":{"raw":"11308 (0.5)","code":"TB_A2023_3_3_C07","page":"252","count":11308,"percent":0.5,"basis":"printed"},"success":{"raw":"1779602 (85.5)","code":"TB_A2023_3_3_C04","page":"252","count":1779602,"percent":85.5,"basis":"printed"}},"source":{"file":"2023 - India TB Report.pdf","page":"252","table":"3.3","row":"18","csv":"cleaned/2023/annexure/tables/T3.3.csv"},"sumPercent":95.2,"complete":true,"availableCategories":["died","ltfu","not_evaluated","other","failed","success"],"denominatorNote":"The listed outcome counts account for fewer patients than the notified denominator. The unrepresented remainder is shown without assigning a clinical outcome.","sumCount":1984399,"countResidual":98045,"residualPercent":4.70816982353427},{"year":2024,"table":"3.3","sector":"all","scope":"Public and private providers · notified drug-sensitive TB patients","segment":"all_all_notified","cohort":2022,"area":"India","printedArea":"INDIA","qualifier":"","scopeType":"national","denominator":2360036,"outcomes":{"died":{"raw":"85231 (3.6)","code":"TB_A3_3_DEATH_RATE_N_PCT","page":"223","count":85231,"percent":3.6,"basis":"printed"},"ltfu":{"raw":"48604 (2.1)","code":"TB_A3_3_LOST_TO_FOLLOW_UP_N_PCT","page":"223","count":48604,"percent":2.1,"basis":"printed"},"not_evaluated":{"raw":"9221 (0.4)","code":"TB_A3_3_NOT_EVALUATED_N_PCT","page":"223","count":9221,"percent":0.4,"basis":"printed"},"other":{"raw":"32937 (1.4)","code":"TB_A3_3_REGIMEN_CHANGE_N_PCT","page":"223","count":32937,"percent":1.4,"basis":"printed","components":"Regimen change"},"failed":{"raw":"11691 (0.5)","code":"TB_A3_3_TREATMENT_FAILURE_RATE_N_PCT","page":"223","count":11691,"percent":0.5,"basis":"printed"},"success":{"raw":"2066386 (87.6)","code":"TB_A3_3_SUCCESS_RATE_N_PCT","page":"223","count":2066386,"percent":87.6,"basis":"printed"}},"source":{"file":"2024 - India TB Report.pdf","page":"223","table":"3.3","row":"223:17","csv":"cleaned/2024/tables/T3.3.csv"},"sumPercent":95.6,"complete":true,"availableCategories":["died","ltfu","not_evaluated","other","failed","success"],"denominatorNote":"The printed note says the numerator counts outcomes in drug-sensitive TB patients initiated on treatment; the denominator is notified drug-sensitive TB cases by current facility.","sumCount":2254070,"countResidual":105966,"residualPercent":4.490016253989346}];
+const SERVICE_RECORDS=[{"label":"Known HIV status","numerator":2420091,"denominator":2552257,"printed_percent":95.0,"calculated_percent":94.82160299687688,"source_raw":"2420091 (95%)","source_column":"TB_A2_1_TB_PATIENTS_WITH_KNOWN_HIV_STATUS_N_PCT_TOTAL","period":"","report_year":2024,"sources":[{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"2.1","source_page":"199"},{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"1.2","source_page":"188"}],"denominator_description":"of notified patients"},{"label":"Known diabetes status","numerator":2361944,"denominator":2552257,"printed_percent":92.5,"calculated_percent":92.54334496878646,"source_raw":"2361944 (92.5)","source_column":"TB_A2_10_TB_PATIENTS_WITH_KNOWN_DM_STATUS_N_PCT_TOTAL","period":"","report_year":2024,"sources":[{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"2.10","source_page":"212"},{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"1.2","source_page":"188"}],"denominator_description":"of notified patients"},{"label":"Drug-resistant TB patients started on treatment","numerator":58524,"denominator":63929,"printed_percent":92.0,"calculated_percent":91.54530807614698,"source_raw":"58524 (92%)","source_column":"TB_A4_9_MULTIDRUG_RESISTANT_RIFAMPICIN_RESISTANT_TB_CASES_INITIATED_ON_TREATMENT_AMONG_DIAGNOSED_TOTAL","period":"","report_year":2024,"sources":[{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"4.9","source_page":"266"},{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"4.7","source_page":"262"}],"denominator_description":"of diagnosed MDR/RR-TB patients"},{"label":"Ni-kshay Poshan payment received at least once","numerator":1875510,"denominator":2462550,"printed_percent":null,"calculated_percent":76.16129621733569,"source_raw":"1875510","source_column":"TB_A9_BENEFICIARIES_PAID_AT_LEAST_ONE_BENEFIT_OF_TOTAL_ELIGIBLE_BENEFICIARIES","period":"","report_year":2024,"sources":[{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"9","source_page":"309"},{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"9","source_page":"309"}],"denominator_description":"of eligible beneficiaries"},{"label":"Household contacts given preventive treatment","numerator":1027471,"denominator":3603504,"printed_percent":29.0,"calculated_percent":28.51310835231486,"source_raw":"1027471 (29%)","source_column":"TB_A7_4_RULING_OUT_ACTIVE_TB_TBI_TESTING_AND_TPT_INITIATION_NO_OF_HHC_OF_PBCT_PROVIDED_TPT_PCT","period":"","report_year":2024,"sources":[{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"7.4","source_page":"290"},{"source_report":"2024 - India TB Report.pdf","report_year":"2024","source_table":"7.4","source_page":"290"}],"denominator_description":"of eligible household contacts"}];
+/* story-data-end */
+/* ---------- helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+const inr=new Intl.NumberFormat('en-IN');
+const lakh=v=>{const l=v/1e5;return (l>=100?(v/1e7).toFixed(2)+' crore':(l>=10?l.toFixed(1):l.toFixed(2))+' lakh')};
+const lakhAxis=v=>v===0?'0':(v>=1e7?(v/1e7)+' crore':(v/1e5)+' lakh');
+const pct=v=>(Math.round(v*10)/10)+'%';
+function s(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.append(e);return e}
+function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const tip=document.getElementById('tip');
+function showTip(ev,html){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.hidden=true}
+function niceMax(v,steps=4){const raw=v/steps,mag=10**Math.floor(Math.log10(raw)),n=raw/mag,step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;return {max:Math.ceil(v/step)*step,step}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function downloadGraphic(original,title,subtitle,source,id,legend){
+ const css=getComputedStyle(document.body),copy=original.cloneNode(true),w=original.viewBox.baseVal.width,ch=original.viewBox.baseVal.height;
+ const nodes=[original,...original.querySelectorAll('*')],copies=[copy,...copy.querySelectorAll('*')];
+ const properties=['fill','stroke','stroke-width','stroke-dasharray','stroke-linejoin','stroke-linecap','paint-order','opacity','font-family','font-size','font-weight','text-anchor'];
+ nodes.forEach((node,i)=>{const cs=getComputedStyle(node);copies[i].removeAttribute('class');copies[i].removeAttribute('style');for(const prop of properties)copies[i].style.setProperty(prop,cs.getPropertyValue(prop));});
+ const out=s('svg',{xmlns:'http://www.w3.org/2000/svg',width:w+32});s('rect',{width:'100%',height:'100%',fill:css.getPropertyValue('--surface').trim()},out);
+ let y=26;function lines(value,size,font,color){let line='';const limit=Math.max(22,Math.floor(w/(size*.56)));for(const word of value.split(' ')){if(line&&(line+' '+word).length>limit){emit(line);line=''}line+=(line?' ':'')+word}if(line)emit(line);
+ function emit(t){s('text',{x:16,y,'font-family':font,'font-size':size,fill:color},out,t);y+=size*1.35}}
+ s('rect',{x:16,y:4,width:36,height:4,fill:'#ac3341'},out);
+ lines(title,19,'Georgia',css.getPropertyValue('--ink').trim());lines(subtitle,13,'Arial',css.getPropertyValue('--ink2').trim());
+ for(const [name,color] of legend||[]){lines('— '+name,12,'Arial',css.getPropertyValue(color).trim())}
+ copy.setAttribute('x',16);copy.setAttribute('y',y);copy.setAttribute('width',w);copy.setAttribute('height',ch);out.append(copy);y+=ch+20;
+ lines('Source: '+source,12,'Arial',css.getPropertyValue('--ink2').trim());out.setAttribute('height',y+6);out.setAttribute('viewBox','0 0 '+(w+32)+' '+(y+6));
+ const a=h('a'),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(out)],{type:'image/svg+xml'}));a.href=url;a.download='india_tb_'+id.slice(2)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+/* ---------- card shell: title, subtitle, Chart/Table tabs, source, CSV ---------- */
+function card(id,{title,sub,source,note,legend,table,draw,height=300,ranked=false}){
+ const host=document.getElementById(id),fig=h('figure','card');
+ fig.append(h('h3',null,title),h('p','sub',sub));
+ const tabs=h('div','tabs'),bc=h('button',null,'Chart'),bt=h('button',null,'Table');
+ bc.type=bt.type='button';bc.setAttribute('aria-pressed','true');bt.setAttribute('aria-pressed','false');tabs.append(bc,bt);fig.append(tabs);
+ if(legend){const lg=h('div','legend');for(const [name,color,kind] of legend){const it=h('span');const sw=h('i',kind==='line'?'line':'');sw.style.background=`var(${color})`;it.append(sw,document.createTextNode(name));lg.append(it)}fig.append(lg)}
+ const plot=h('div','plot');fig.append(plot);
+ const tw=h('div','tablewrap');tw.hidden=true;const tb=h('table','data');
+ const thead=h('thead'),tr=h('tr');for(const c of table.cols){const th=h('th',null,c);th.scope='col';tr.append(th)}thead.append(tr);tb.append(thead);
+ const tbody=h('tbody');for(const row of table.rows){const r=h('tr');row.forEach((v,i)=>{const plain=i===0||/year|cohort/i.test(table.cols[i]);const td=h(i===0?'th':'td',null,typeof v==='number'&&!plain?inr.format(v):v);if(i===0)td.scope='row';r.append(td)});tbody.append(r)}tb.append(tbody);tw.append(tb);fig.append(tw);
+ const cap=h('figcaption'),src=h('span','src');const yrs=[...new Set((STORY_SOURCES[id]||[]).map(x=>+x.report))].sort((a,b)=>a-b);src.textContent='Source: India TB '+(yrs.length>1?'Reports '+yrs[0]+'–'+yrs.at(-1):'Report '+(yrs[0]||''));
+ const dl=h('button','dl','Download data (CSV)');dl.type='button';
+ dl.onclick=()=>{const csv=[table.cols,...table.rows].map(r=>r.map(v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=id.replace(/^c-/,'india_tb_')+'.csv';a.click()};
+ const actions=h('div','chart-actions'),refs=h('details','receipts');refs.append(h('summary',null,'Details, sources and downloads'));const full=h('p',null);full.innerHTML='<b>Source:</b> '+source+(note?'<br><b>Note:</b> '+note:'');refs.append(full);
+ for(const item of STORY_SOURCES[id]){const link=h('a',null,item.report+' report · '+item.table+' · PDF p.'+item.page);link.href=document.body.dataset.sourceBase+'/'+encodeURIComponent(item.file)+'#page='+item.page;refs.append(link)}
+ const permalink=h('a',null,'Link to this chart');permalink.href='#'+id;const tools=h('div','tools');tools.append(dl,h('span',null,' · '));actions.append(refs);const imageButton=h('button','dl','Download chart (SVG)');imageButton.type='button';
+ imageButton.onclick=()=>downloadGraphic(plot.querySelector('svg'),title,sub,source,id,legend);
+ tools.append(imageButton,h('span',null,' · '),permalink);refs.append(tools);cap.append(src,actions);fig.append(cap);host.append(fig);
+ bc.onclick=()=>{bc.setAttribute('aria-pressed','true');bt.setAttribute('aria-pressed','false');plot.hidden=false;tw.hidden=true;imageButton.hidden=false;if(tabs.querySelector('.rank-toggle'))tabs.querySelector('.rank-toggle').hidden=false;render();if(fig.querySelector('.legend'))fig.querySelector('.legend').hidden=false};
+ bt.onclick=()=>{bt.setAttribute('aria-pressed','true');bc.setAttribute('aria-pressed','false');plot.hidden=true;tw.hidden=false;imageButton.hidden=true;if(tabs.querySelector('.rank-toggle'))tabs.querySelector('.rank-toggle').hidden=true;if(fig.querySelector('.legend'))fig.querySelector('.legend').hidden=true};
+ let showAll=false;
+ if(ranked){const toggle=h('button','rank-toggle','Plot all reported states and UTs');toggle.type='button';toggle.setAttribute('aria-expanded','false');tabs.append(toggle);
+ toggle.onclick=()=>{showAll=!showAll;toggle.setAttribute('aria-expanded',String(showAll));toggle.textContent=showAll?'Plot highest and lowest':'Plot all reported states and UTs';render()};}
+ const render=()=>{const w=plot.clientWidth||600;plot.replaceChildren();const svg=s('svg',{viewBox:`0 0 ${w} ${height}`,role:'img','aria-label':title},plot);draw(svg,w,height,showAll)};
+ renderers.push(render);render();
+}
+const renderers=[];
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>renderers.forEach(r=>r()),120)});
+
+/* ---------- line chart ---------- */
+function lineChart(svg,W,H,o){
+ const m={t:16,r:o.right??96,b:30,l:o.left??58};const x0=o.x[0],x1=o.x[1];
+ const {max,step}=o.y||niceMax(o.yMax);
+ const X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/max*(H-m.t-m.b);
+ const ax=s('g',{class:'ax'},svg);
+ for(let v=0;v<=max+1e-9;v+=step){s('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),style:`stroke:var(${v===0?'--axis':'--grid'})`},ax);s('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},ax,o.yFmt(v))}
+ let ticks=o.xticks||[];{const k=[];for(const t of ticks){if(k.length&&X(t)-X(k.at(-1))<42){if(t===ticks.at(-1))k[k.length-1]=t}else k.push(t)}ticks=k}for(const t of ticks)s('text',{x:X(t),y:H-m.b+18,'text-anchor':'middle'},ax,t);
+ for(const a of (o.marks||[])){s('line',{x1:X(a.x),x2:X(a.x),y1:m.t,y2:H-m.b,style:'stroke:var(--axis);stroke-width:1'},svg);if(W>=520)s('text',{x:X(a.x)+4,y:m.t+10+(a.dy||0),class:'lab2'},svg,a.label)}
+ if(o.band){const up=o.band.hi.map(([x,v])=>X(x)+','+Y(v)),dn=o.band.lo.slice().reverse().map(([x,v])=>X(x)+','+Y(v));s('polygon',{points:up.concat(dn).join(' '),style:'fill:var(--band)'},svg)}
+ for(const se of o.series){
+  for(const seg of se.segs){if(seg.length>1)s('path',{d:seg.map(([x,v],i)=>(i?'L':'M')+X(x)+','+Y(v)).join(''),style:`fill:none;stroke:var(${se.color});stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round`},svg);
+   for(const [x,v] of seg)s('circle',{cx:X(x),cy:Y(v),r:seg.length===1?4:2.5,style:`fill:var(${se.color});stroke:var(--surface);stroke-width:${seg.length===1?2:1}`},svg)}
+  if(se.label){const last=se.label.at||se.segs.at(-1).at(-1);s('text',{x:X(last[0])+8,y:Y(last[1])+4+(se.label.dy||0),class:'lab',style:`font-weight:600;fill:var(${se.color})`},svg,se.label.text)}
+ }
+ for(const t of (o.texts||[]))s('text',{x:X(t.x),y:Y(t.y)+(t.dy||0),'text-anchor':t.anchor||'start',class:t.cls||'lab2',style:t.style||''},svg,t.text);
+ (o.after||(()=>{}))(svg,X,Y,m);
+ // hover layer: nearest x
+ const xs=[...new Set(o.series.flatMap(se=>se.segs.flat().map(p=>p[0])))].sort((a,b)=>a-b);
+ const guide=s('line',{y1:m.t,y2:H-m.b,style:'stroke:var(--ink2);stroke-width:1;opacity:0'},svg);
+ const hit=s('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,style:'fill:transparent'},svg);
+ hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const xv=xs.reduce((a,b)=>Math.abs(X(b)-px)<Math.abs(X(a)-px)?b:a);guide.setAttribute('x1',X(xv));guide.setAttribute('x2',X(xv));guide.style.opacity=.5;
+  let html=`<b>${o.tipTitle?o.tipTitle(xv):xv}</b>`;for(const se of o.series){const p=se.segs.flat().find(q=>q[0]===xv);if(p)html+=`<div class="row"><span><i style="background:var(${se.color})"></i>${esc(se.name)}</span><span>${o.tipFmt(p[1])}</span></div>`}
+  if(o.tipExtra)html+=o.tipExtra(xv);showTip(ev,html)});
+ hit.addEventListener('pointerleave',()=>{guide.style.opacity=0;hideTip()});
+}
+
+/* ---------- 1. long view ---------- */
+card('c-long',{title:'India recorded over 25 lakh TB notifications in 2023',
+ sub:'People with TB recorded each year. Up to 2015: patients registered for treatment in the public programme. From 2016: all notified patients, public and private.',
+ legend:[['Public programme registrations','--s1','line'],['All notifications (public + private)','--s2','line']],
+ source:'India TB Reports 2002–2016 (programme performance annexures) and 2017–2024 (notification tables), national totals as printed.',
+ note:'Registrations count treatment enrolments. Notifications count cases reported. The programme reached the whole country only in 2006.',
+ table:{cols:['Year','Public programme registrations','All notifications'],rows:[...D.reg.map(([y,v])=>[y,v,'']),...D.notif.map(([y,v])=>[y,'',v])]},
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2001,2023],xticks:[2001,2006,2011,2016,2023],yMax:2.6e6,yFmt:lakhAxis,tipFmt:lakh,right:W<520?58:110,
+  marks:[{x:2006,label:'Programme covers all of India'},{x:2012,label:'TB made notifiable',dy:16},{x:2020,label:'COVID-19',dy:32}],
+  series:[{name:'Public programme registrations',color:'--s1',segs:[D.reg.filter(p=>p[0]<2006),D.reg.filter(p=>p[0]>=2006)],label:{text:W<520?'':'14.2 lakh',at:[2015,1423181],dy:-10}},{name:'All notifications',color:'--s2',segs:[D.notif],label:{text:'25.5 lakh'}}]})});
+
+/* ---------- 2. gap ---------- */
+card('c-gap',{title:'Notifications drew closer to the middle estimate of incidence',
+ sub:'Estimated people who developed TB (India in-country model, with low–high range) and people notified, 2015–2023.',
+ legend:[['Estimated new TB cases (middle)','--s1','line'],['Low–high estimate','--band'],['Notified','--s2','line']],
+ source:'Estimates: India TB Report 2024, Table 2, PDF p.44. Notifications: India TB Reports 2017–2024.',
+ note:'The difference uses the middle estimate. The 2023 range includes the notification count. These totals cannot identify how many individuals were missed.',
+ table:{cols:['Year','Estimate (middle)','Estimate (low)','Estimate (high)','Notified','Gap (middle − notified)'],rows:D.incMid.map(([y,v],i)=>{const n=(D.notif.find(p=>p[0]===y)||[])[1];return [y,v,D.incLo[i][1],D.incHi[i][1],n??'',n?v-n:'']})},
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2015,2023],xticks:[2015,2017,2019,2021,2023],y:{max:4e6,step:1e6},yFmt:lakhAxis,tipFmt:lakh,right:W<520?72:100,
+  band:{lo:D.incLo,hi:D.incHi},
+  series:[{name:'Estimated (middle)',color:'--s1',segs:[D.incMid],label:{text:'Estimated',dy:-12}},{name:'Notified',color:'--s2',segs:[D.notif],label:{text:'Notified',dy:10}}],
+  tipExtra:x=>{const e=D.incMid.find(p=>p[0]===x),n=D.notif.find(p=>p[0]===x);return e&&n?`<div class="row"><span>Gap</span><span>${lakh(e[1]-n[1])}</span></div>`:''},
+  after:(svg,X,Y)=>{for(const [y,lbl] of [[2016,'12.6 lakh gap'],[2023,'2.3 lakh']]){const e=D.incMid.find(p=>p[0]===y)[1],n=D.notif.find(p=>p[0]===y)[1];s('line',{x1:X(y),x2:X(y),y1:Y(e),y2:Y(n),style:'stroke:var(--ink);stroke-width:1.2'},svg);s('text',{x:X(y)+(y===2023?-6:6),y:(Y(e)+Y(n))/2+4,'text-anchor':y===2023?'end':'start',class:'lab',style:'font-weight:600'},svg,lbl)}}})});
+
+/* ---------- 3. tests ---------- */
+card('c-tests',{title:'Reported TB examinations doubled between 2018 and 2023',
+ sub:'Earlier public-programme reports count “TB suspects examined” by sputum smear microscopy. From 2018 the reports list presumptive TB examinations. Later tables give totals across diagnostic technologies.',
+ legend:[['TB suspects examined by microscopy','--s1','line'],['Presumptive TB examinations','--s2','line']],
+ source:'India TB Reports 2006–2016 and 2019–2024, national totals as printed.',
+ note:'A person can be examined more than once. The reports do not establish that the totals across technologies count unique people.',
+ table:{cols:['Year','TB suspects examined by microscopy','Presumptive TB examinations'],rows:[...D.micro.map(([y,v])=>[y,v,'']),...D.tests.map(([y,v])=>[y,'',v])]},
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2005,2023],xticks:[2005,2010,2015,2020,2023],y:{max:2.5e7,step:5e6},yFmt:v=>v===0?'0':(v/1e7)+' cr',tipFmt:lakh,right:W<520?65:90,left:48,
+  marks:[{x:2020,label:'COVID-19'}],
+  series:[{name:'TB suspects examined by microscopy',color:'--s1',segs:[D.micro],label:{text:W<520?'':'91 lakh',dy:-10}},{name:'Presumptive TB examinations',color:'--s2',segs:[D.tests],label:{text:'2.44 crore'}}]})});
+
+/* ---------- 4. yield ---------- */
+const yieldD=D.tests.map(([y,t])=>[y,+(100*D.notif.find(p=>p[0]===y)[1]/t).toFixed(1)]);
+card('c-yield',{title:'India recorded 10.5 notifications per 100 examinations in 2023',
+ sub:'People notified with TB for every 100 presumptive TB examinations, 2018–2023.',
+ source:'Calculated from India TB Reports 2019–2024: national notifications divided by reported examinations.',
+ note:'The numerator and denominator are separate annual totals. Positivity would require the number of positive results among these examinations.',
+ table:{cols:['Year','Notified','Reported examinations','Notified per 100 examinations'],rows:D.tests.map(([y,t],i)=>[y,D.notif.find(p=>p[0]===y)[1],t,yieldD[i][1]])},
+ height:240,
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2018,2023],xticks:[2018,2019,2020,2021,2022,2023],y:{max:25,step:5},yFmt:v=>v,tipFmt:v=>v+' per 100 examinations',right:60,left:40,
+  series:[{name:'Notified per 100 examinations',color:'--s1',segs:[yieldD],label:{text:'10.5'}}],texts:[{x:2021,y:20,dy:-10,text:'20.0',anchor:'middle',cls:'lab',style:'font-weight:600'}]})});
+
+/* ---------- 5. public vs private stacked bars ---------- */
+card('c-sector',{title:'Private providers accounted for one in three notifications in 2023',
+ sub:'People notified with TB, by the sector that reported them, 2016–2023.',
+ legend:[['Public','--s1'],['Private','--s2']],
+ source:'India TB Reports 2017–2024, State/UT notification tables.',
+ note:'Notifications fell during the first year of the COVID-19 pandemic (24.0 lakh → 18.1 lakh).',
+ table:{cols:['Year','Public','Private','Private share (%)'],rows:D.pub.map(([y,p],i)=>[y,p,D.priv[i][1],+(100*D.priv[i][1]/(p+D.priv[i][1])).toFixed(1)])},
+ draw:(svg,W,H)=>{const m={t:24,r:16,b:30,l:58},max=3e6,n=D.pub.length,bw=(W-m.l-m.r)/n,Y=v=>H-m.b-v/max*(H-m.t-m.b);const ax=s('g',{class:'ax'},svg);
+  for(let v=0;v<=max;v+=1e6){s('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),style:`stroke:var(${v?'--grid':'--axis'})`},ax);s('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},ax,lakhAxis(v))}
+  D.pub.forEach(([y,p],i)=>{const q=D.priv[i][1],x=m.l+i*bw+bw*.18,w=bw*.64,share=100*q/(p+q);
+   const g=s('g',{tabindex:0},svg);
+   s('rect',{x,y:Y(p),width:w,height:Y(0)-Y(p),rx:2,style:'fill:var(--s1)'},g);
+   s('rect',{x,y:Y(p+q),width:w,height:Y(p)-Y(p+q)-2,rx:2,style:'fill:var(--s2)'},g);
+   s('text',{x:x+w/2,y:Y(p+q)-6,'text-anchor':'middle',class:'lab',style:'font-weight:600'},svg,Math.round(share)+'%');
+   s('text',{x:x+w/2,y:H-m.b+18,'text-anchor':'middle'},ax,W<520?"'"+String(y).slice(2):y);
+   const t=`<b>${y}</b><div class="row"><span><i style="background:var(--s2)"></i>Private</span><span>${lakh(q)}</span></div><div class="row"><span><i style="background:var(--s1)"></i>Public</span><span>${lakh(p)}</span></div><div class="row"><span>Private share</span><span>${share.toFixed(1)}%</span></div>`;
+   const hit=s('rect',{x:m.l+i*bw,y:m.t,width:bw,height:H-m.t-m.b,style:'fill:transparent'},g);hit.addEventListener('pointermove',ev=>showTip(ev,t));hit.addEventListener('pointerleave',hideTip)});
+  if(W>=520)s('text',{x:m.l+4*bw+bw/2,y:m.t-8,'text-anchor':'middle',class:'lab2'},svg,'COVID-19');
+  s('text',{x:m.l,y:m.t-8,class:'lab2'},svg,'Labels: private share')}});
+
+/* ---------- horizontal dot/bar helper ---------- */
+function rankRows(rows,all){return all?rows:[...rows.slice(0,4),...rows.slice(-4)]}
+function hbars(svg,W,H,o){
+ const above=W<640||o.stackedLabels,rows=o.rows;
+ if(!above&&o.dots){H=rows.length*25+60;svg.setAttribute('viewBox','0 0 '+W+' '+H)}
+ if(above){H=rows.length*39+49;svg.setAttribute('viewBox','0 0 '+W+' '+H)}
+ const m={t:25,r:o.right??55,b:26,l:above?6:o.left??150},bh=(H-m.t-m.b)/rows.length,X=v=>m.l+v/o.max*(W-m.l-m.r);const ax=s('g',{class:'ax'},svg);
+ for(let v=0;v<=o.max;v+=o.step){s('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,style:`stroke:var(${v?'--grid':'--axis'})`},ax);s('text',{x:X(v),y:H-m.b+16,'text-anchor':'middle'},ax,o.fmt(v))}
+ if(o.ref){s('line',{x1:X(o.ref.v),x2:X(o.ref.v),y1:m.t,y2:H-m.b,style:'stroke:var(--ink2);stroke-width:1;stroke-dasharray:4 3'},svg);s('text',{x:X(o.ref.v)+5,y:m.t-9,class:'lab',style:'font-weight:600'},svg,o.ref.label)}
+ rows.forEach((r,i)=>{const y=m.t+i*bh+(above?bh*.72:bh/2),hl=o.highlight&&o.highlight.includes(r[0]);
+  s('text',{x:above?m.l:m.l-8,y:above?y-11:y+4,'text-anchor':above?'start':'end',class:'lab',style:hl?'font-weight:700':''},svg,r[0]);
+  if(o.dots){s('line',{x1:X(0),x2:X(r[1]),y1:y,y2:y,style:'stroke:var(--grid);stroke-width:1'},svg);s('circle',{cx:X(r[1]),cy:y,r:hl?5.5:4,style:`fill:var(${hl?'--s2':'--s1'});stroke:var(--surface);stroke-width:2`},svg)}
+  else s('rect',{x:X(0),y:y-(above?4.5:bh*.32),width:Math.max(2,X(r[1])-X(0)),height:above?9:bh*.64,rx:0,style:`fill:var(${r[3]||'--s1'})`},svg);
+  s('text',{x:X(r[1])+(o.dots?9:6),y:y+4,class:'lab2'},svg,o.vfmt(r[1]));
+  const hit=s('rect',{x:0,y:y-bh/2,width:W,height:bh,style:'fill:transparent'},svg);hit.addEventListener('pointermove',ev=>showTip(ev,`<b>${esc(r[0])}</b><br>${o.tip(r)}`));hit.addEventListener('pointerleave',hideTip)});
+}
+
+/* ---------- 6. private share by state ---------- */
+const ps=Object.entries(D.privShare).filter(([,v])=>v!=null).sort((a,b)=>b[1]-a[1]);
+card('c-privstate',{title:'In Bihar, private providers accounted for 55% of notifications',
+ sub:'Share of TB notifications reported by private providers, by State/UT, 2023. The plot opens with the four highest and four lowest reported values.',
+ source:'India TB Report 2024, State/UT notification table (PDF p.188). India: 33.1%.',
+ note:'The report prints NA for private notifications in Lakshadweep. The table preserves it.',
+ table:{cols:['State/UT','Private share (%)'],rows:Object.entries(D.privShare).sort((a,b)=>(b[1]??-1)-(a[1]??-1)).map(([k,v])=>[k,v??'NA'])},height:300,ranked:true,
+ draw:(svg,W,H,all)=>hbars(svg,W,H,{rows:rankRows(ps,all),max:60,step:10,fmt:v=>v+'%',vfmt:v=>v+'%',dots:true,highlight:['Bihar','Maharashtra'],ref:{v:33.1,label:'India 33%'},left:W<640?6:285,tip:r=>r[1]+'% of notified patients reported by private providers'})});
+
+/* ---------- 7. outcomes stacked 100% ---------- */
+const OUT=[['Success','--s1','success'],['Died','--s8','died'],['Regimen changed / other','--s3','other'],['Lost to follow-up','--s4','ltfu'],['Failed','--s7','failed'],['Not evaluated','--neutral','not_evaluated'],['Unaccounted in table','--faint','remainder']];
+const outcomeCount=(r,key)=>key==='remainder'?r.countResidual:r.outcomes[key].count;
+card('c-outcomes',{title:'Treatment succeeded for 87.6% of the 2022 drug-sensitive cohort',
+ sub:'National treatment outcomes by cohort. The last bar covers people notified with drug-sensitive TB.',
+ legend:OUT.map(([name,color])=>[name,color]),
+ source:'India TB Reports 2020–2024, national treatment outcome tables.',
+ note:'Bar widths use counts divided by the cohort denominator. Percentages in the table are printed values. The pale segment shows the difference between the denominator and the sum of outcome counts.',
+ table:{cols:['Cohort','Denominator',...OUT.map(o=>o[0]+' (count)'),...OUT.slice(0,-1).map(o=>o[0]+' (printed %)')],rows:OUTCOME_RECORDS.map(r=>[r.cohort,r.denominator,...OUT.map(o=>outcomeCount(r,o[2])),...OUT.slice(0,-1).map(o=>r.outcomes[o[2]].percent)])},height:250,
+ draw:(svg,W,H)=>{const m={t:6,r:18,b:28,l:48},rows=OUTCOME_RECORDS,bh=(H-m.t-m.b)/rows.length,X=v=>m.l+v*(W-m.l-m.r);const ax=s('g',{class:'ax'},svg);
+  for(const v of [0,25,50,75,100])s('text',{x:X(v/100),y:H-m.b+17,'text-anchor':'middle'},ax,v+'%');
+  rows.forEach((r,i)=>{const y=m.t+i*bh+bh*.18,hgt=bh*.62;let acc=0;
+   s('text',{x:m.l-8,y:y+hgt/2+4,'text-anchor':'end',class:'lab'},svg,r.cohort);
+   OUT.forEach(([name,color,key])=>{const n=outcomeCount(r,key);if(n<=0)return;
+    const rect=s('rect',{x:X(acc/r.denominator),y,width:X(n/r.denominator)-X(0),height:hgt,style:`fill:var(${color})`},svg);
+    s('title',{},rect,name+' · '+inr.format(n));if(key==='success')s('text',{x:X(0)+7,y:y+hgt/2+4,style:'fill:var(--bar-ink);font-size:12px;font-weight:bold'},svg,pct(r.outcomes.success.percent));acc+=n;});
+  })}});
+/* ---------- 8. public vs private success ---------- */
+card('c-pubpriv',{title:'Private providers recorded success for 89.5% of the 2022 cohort',
+ sub:'Treatment success (cured or completed) among all notified patients, by sector and the year they were notified.',
+ legend:[['Private','--s2','line'],['Public','--s1','line']],
+ source:'India TB Reports 2019–2024, treatment outcome tables by sector.',
+ note:'The printed “not evaluated” share fell from 57.8% in 2017 to 0.6% in 2022. Additional patients have no category in the later tables. The 2022 cohort covers drug-sensitive TB. Changes in recording affect the reported success rates.',
+ table:{cols:['Cohort (year notified)','Public success (%)','Private success (%)','Private: not evaluated (%)'],rows:D.succPub.map(([y,v],i)=>[y,v,D.succPriv[i][1],D.nePriv[i][1]])},
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2017,2022],xticks:[2017,2018,2019,2020,2021,2022],y:{max:100,step:25},yFmt:v=>v+'%',tipFmt:v=>v+'%',right:90,left:42,
+  series:[{name:'Private',color:'--s2',segs:[D.succPriv.filter(p=>p[0]<2020),D.succPriv.filter(p=>p[0]>=2020&&p[0]<2022),D.succPriv.filter(p=>p[0]===2022)],label:{text:'Private 89.5%',dy:-4}},{name:'Public',color:'--s1',segs:[D.succPub.filter(p=>p[0]<2020),D.succPub.filter(p=>p[0]>=2020&&p[0]<2022),D.succPub.filter(p=>p[0]===2022)],label:{text:'Public 86.9%',dy:12}}],
+  tipTitle:x=>'Patients notified in '+x,tipExtra:x=>`<div class="row"><span>Private: not evaluated</span><span>${D.nePriv.find(p=>p[0]===x)[1]}%</span></div>`,
+  texts:[{x:2017,y:35,dy:18,text:'35%',anchor:'middle',cls:'lab',style:'font-weight:600'},{x:2017,y:79,dy:-10,text:'79%',anchor:'middle',cls:'lab',style:'font-weight:600'}]})});
+
+/* ---------- 9. adverse outcomes small multiples ---------- */
+card('c-adverse',{title:'Deaths, loss to follow-up and failure across treatment cohorts',
+ sub:'Share of patients who died, were lost to follow-up, or whose treatment failed, by reported cohort year, 2003–2022.',
+ legend:[['New smear-positive, public (2003–14)','--s1','line'],['New lab-confirmed, public (2015–16)','--s3','line'],['All notified, both sectors (2018–21)','--s2','line'],['Drug-sensitive TB (2022)','--s7','line']],
+ source:'India TB Reports 2005–2024, treatment outcome tables, national rows.',
+ note:'From 2020, listed outcomes leave some notified patients unaccounted for. The 2022 cohort covers drug-sensitive TB. 2017 has no comparable figure for all three outcomes.',
+ table:{cols:['Cohort','Died (%)','Lost to follow-up (%)','Failed (%)','Patient group'],rows:[...D.died.a.map(([y,v],i)=>[y,v,D.ltfu.a[i][1],D.failed.a[i][1],'New smear-positive, public']),...D.died.b.map(([y,v],i)=>[y,v,D.ltfu.b[i][1],D.failed.b[i][1],'New lab-confirmed, public']),...D.died.c.map(([y,v],i)=>[y,v,D.ltfu.c[i][1],D.failed.c[i][1],y===2022?'Drug-sensitive TB, both sectors':'All notified, both sectors'])]},
+ height:250,
+ draw:(svg,W,H)=>{const panels=[['Died',D.died],['Lost to follow-up',D.ltfu],['Failed',D.failed]];const narrow=W<560,pw=narrow?W:W/3;
+  if(narrow){svg.setAttribute('viewBox',`0 0 ${W} ${H*3}`);}
+  panels.forEach(([name,d],i)=>{const g=s('g',{transform:narrow?`translate(0,${i*H})`:`translate(${i*pw},0)`},svg);
+   s('text',{x:44,y:12,class:'lab',style:'font-weight:650'},g,name);
+   const sub=s('svg',{x:0,y:16,width:pw,height:H-16,viewBox:`0 0 ${pw} ${H-16}`,style:'overflow:visible'},g);
+   const first=d.a[0][1],last=d.c.at(-1)[1];
+   lineChart(sub,pw,H-16,{x:[2003,2022],xticks:[2003,2012,2022],y:{max:8,step:2},yFmt:v=>v+'%',tipFmt:v=>v+'%',right:34,left:40,
+    series:[{name:'New smear+, public',color:'--s1',segs:[d.a]},{name:'New lab-confirmed, public',color:'--s3',segs:[d.b]},{name:'All notified',color:'--s2',segs:[d.c.filter(p=>p[0]<2020),d.c.filter(p=>p[0]>=2020&&p[0]<2022)]},{name:'Drug-sensitive TB',color:'--s7',segs:[d.c.filter(p=>p[0]===2022)],label:{text:last+'%'}}],
+    tipTitle:x=>name+' · '+x,texts:[{x:2003,y:first,dy:-9,text:first+'%',cls:'lab',style:'font-weight:600'}]})})}});
+
+/* ---------- 10. sex ---------- */
+card('c-sex',{title:'Men accounted for three in five notifications in 2023',
+ sub:'People notified with TB, by sex, 2018–2023. Women made up 36% of patients in 2018 and 39% in 2023.',
+ legend:[['Men','--s1','line'],['Women','--s2','line']],
+ source:'India TB Reports 2019–2024, notifications by gender. The 2024 national row is on PDF p.198.',
+ note:'Transgender patients: 959 notified in 2023 (shown in the table). ',
+ table:{cols:['Year','Men','Women','Transgender','Women (% of total)'],rows:D.male.map(([y,v],i)=>[y,v,D.female[i][1],D.trans[i][1],+(100*D.female[i][1]/(v+D.female[i][1]+D.trans[i][1])).toFixed(1)])},
+ height:260,
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2018,2023],xticks:[2018,2019,2020,2021,2022,2023],y:{max:2e6,step:5e5},yFmt:lakhAxis,tipFmt:lakh,right:110,
+  series:[{name:'Men',color:'--s1',segs:[D.male],label:{text:'Men 15.5 lakh'}},{name:'Women',color:'--s2',segs:[D.female],label:{text:'Women 10.0 lakh'}}],
+  tipExtra:x=>{const i=D.male.findIndex(p=>p[0]===x);return `<div class="row"><span>Women's share</span><span>${(100*D.female[i][1]/(D.male[i][1]+D.female[i][1]+D.trans[i][1])).toFixed(1)}%</span></div>`}})});
+
+/* ---------- 11. children ---------- */
+card('c-child',{title:'Children accounted for 5.6% of notifications in 2023',
+ sub:'Children (under 15) recorded with TB. Through 2014: new public-programme cases. The separate 2016 point counts children notified by public providers. From 2018: all notified children, public and private.',
+ legend:[['Children, public programme','--s1','line'],['Children, all notified','--s2','line']],
+ source:'India TB Reports 2006–2024, paediatric TB tables (2024: PDF p.194).',
+ note:'Children were 5.6% of notified patients in 2023 (1,43,174 children). ',
+ table:{cols:['Year','Children, public programme','Children, all notified','Share of notified (%)'],rows:[...D.childA.map(([y,v])=>[y,v,'','']),...D.childB.map(([y,v],i)=>[y,'',v,D.childShareB[i][1]])]},
+ height:240,
+ draw:(svg,W,H)=>lineChart(svg,W,H,{x:[2005,2023],xticks:[2005,2010,2015,2020,2023],y:{max:2e5,step:5e4},yFmt:lakhAxis,tipFmt:v=>inr.format(v)+' children',right:90,
+  series:[{name:'Public programme',color:'--s1',segs:[D.childA.filter(p=>p[0]<2015),D.childA.filter(p=>p[0]===2016)]},{name:'All notified',color:'--s2',segs:[D.childB],label:{text:'1.43 lakh'}}]})});
+
+/* ---------- 12. state rates ---------- */
+const rt2=Object.entries(D.rate).sort((a,b)=>b[1]-a[1]);
+card('c-states',{title:'Delhi and Chandigarh each recorded over 500 notifications per lakh',
+ sub:'People notified with TB per 1,00,000 population, by State/UT, 2023. The plot opens with the four highest and four lowest reported values.',
+ source:'India TB Report 2024, State/UT notification table (PDF p.188). India: 178.8 per 1,00,000.',
+ note:'These are reported notifications. A low rate can mean fewer cases or more missed cases. Compare with estimated incidence before interpreting state differences.',
+ table:{cols:['State/UT','Notified per 1,00,000'],rows:rt2.map(([k,v])=>[k,v])},height:300,ranked:true,
+ draw:(svg,W,H,all)=>hbars(svg,W,H,{rows:rankRows(rt2,all),max:600,step:100,fmt:v=>v,vfmt:v=>v.toFixed(0),dots:true,highlight:['Delhi','Chandigarh','Kerala'],ref:{v:178.8,label:'India 179'},left:W<640?6:285,tip:r=>r[1]+' notified per 1,00,000 people'})});
+
+/* ---------- 13. cascade of services ---------- */
+const serviceNames={'Drug-resistant TB patients started on treatment':'MDR/RR-TB treatment started','Ni-kshay Poshan payment received at least once':'Nutrition payment received','Household contacts given preventive treatment':'Contacts given preventive treatment'};
+const cas=SERVICE_RECORDS.map(r=>[serviceNames[r.label]??r.label,r.printed_percent??+r.calculated_percent.toFixed(1),r.denominator_description,r.label.startsWith('Household')?'--s2':'--s1',r.numerator,r.denominator]);
+card('c-cascade',{title:'Fewer than three in ten eligible contacts received preventive treatment',
+ sub:'Five services in the 2024 edition. Each uses its own eligible group and reporting period.',
+ source:'India TB Report 2024, national totals for HIV testing, diabetes screening, drug-resistant TB treatment, nutrition payments and preventive treatment.',
+ note:'Bars use the printed percentages where available. Nutrition payment coverage is calculated from the printed counts. The table gives both calculations and eligible populations.',
+ table:{cols:['Service','Calculated (%)','Printed (%)','Numerator','Denominator','Eligible group'],rows:SERVICE_RECORDS.map(r=>[r.label,+r.calculated_percent.toFixed(1),r.printed_percent??'',r.numerator,r.denominator,r.denominator_description])},height:cas.length*46+40,
+ draw:(svg,W,H)=>hbars(svg,W,H,{rows:cas,stackedLabels:true,max:100,step:25,fmt:v=>v+'%',vfmt:v=>v+'%',left:W<560?190:300,right:44,tip:r=>`${r[1]}% · ${inr.format(r[4])} ${r[2]}`})});
+
+/* ---------- 14. targets ---------- */
+card('c-targets',{title:'By 2023, the estimated TB incidence rate had fallen 18% and the death rate 21% — targets were 80% and 90%',
+ sub:'Fall in the estimated TB incidence rate and TB death rate since 2015 (India in-country model, middle estimate), against the 2025 targets.',
+ legend:[['Achieved by 2023','--s1'],['2025 target','--ink']],
+ source:'India TB Report 2024: estimates Table 2 (PDF p.44); targets PDF p.31.',
+ note:'Incidence: 237 → 195 per 1,00,000. Deaths: 28 → 22 per 1,00,000. Uncertainty ranges overlap widely.',
+ table:{cols:['Measure','2015 rate','2023 rate','Fall achieved (%)','2025 target fall (%)'],rows:[['TB incidence rate',237,195,17.7,80],['TB death rate',28,22,21.4,90]]},height:190,
+ draw:(svg,W,H)=>{const m={t:19,r:30,b:30,l:W<520?110:150},rows=[['TB incidence',17.7,80],['TB deaths',21.4,90]],bh=(H-m.t-m.b)/2,X=v=>m.l+v/100*(W-m.l-m.r);const ax=s('g',{class:'ax'},svg);
+  for(let v=0;v<=100;v+=20){s('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,style:`stroke:var(${v?'--grid':'--axis'})`},ax);s('text',{x:X(v),y:H-m.b+16,'text-anchor':'middle'},ax,v+'%')}
+  rows.forEach(([n,a,t],i)=>{const y=m.t+i*bh+bh/2;s('text',{x:m.l-8,y:y+4,'text-anchor':'end',class:'lab'},svg,n);
+   s('rect',{x:X(0),y:y-11,width:X(100)-X(0),height:22,rx:3,style:'fill:var(--faint)'},svg);
+   s('rect',{x:X(0),y:y-11,width:X(a)-X(0),height:22,rx:3,style:'fill:var(--s1)'},svg);
+   s('text',{x:X(a)+6,y:y+4,class:'lab',style:'font-weight:650'},svg,a+'%');
+   s('line',{x1:X(t),x2:X(t),y1:y-17,y2:y+17,style:'stroke:var(--ink);stroke-width:2.5'},svg);
+   s('text',{x:X(t),y:y-21,'text-anchor':'middle',class:'lab2'},svg,'target '+t+'%');
+   const hit=s('rect',{x:0,y:y-bh/2,width:W,height:bh,style:'fill:transparent'},svg);hit.addEventListener('pointermove',ev=>showTip(ev,`<b>${n}</b><br>Fall since 2015: ${a}%<br>2025 target: ${t}%`));hit.addEventListener('pointerleave',hideTip)})}});
+
+document.documentElement.dataset.theme='light';
+</script>
+</body>
+</html>

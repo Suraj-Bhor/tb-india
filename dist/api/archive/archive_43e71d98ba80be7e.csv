@@ -1,0 +1,37 @@
+State_UT,tb_pediatric_cases_notified_female_count__2021,tb_pediatric_cases_notified_female_count__2022,tb_pediatric_cases_notified_female_count__2023,tb_pediatric_cases_notified_female_count__2024,tb_pediatric_cases_notified_female_percentage__2023,tb_pediatric_cases_notified_female_percentage__2024,tb_pediatric_cases_notified_male_count__2021,tb_pediatric_cases_notified_male_count__2022,tb_pediatric_cases_notified_male_count__2023,tb_pediatric_cases_notified_male_count__2024,tb_pediatric_cases_notified_male_percentage__2023,tb_pediatric_cases_notified_male_percentage__2024,tb_pediatric_cases_notified_private_count__2020,tb_pediatric_cases_notified_private_count__former_dadra_and_nagar_haveli__2020,tb_pediatric_cases_notified_private_count__former_daman_and_diu__2020,tb_pediatric_cases_notified_private_count__jammu_and_kashmir_boundary_unspecified__2020,tb_pediatric_cases_notified_public_count__2020,tb_pediatric_cases_notified_public_count__former_dadra_and_nagar_haveli__2020,tb_pediatric_cases_notified_public_count__former_daman_and_diu__2020,tb_pediatric_cases_notified_public_count__jammu_and_kashmir_boundary_unspecified__2020,tb_pediatric_cases_notified_transgender_count__2021,tb_pediatric_cases_notified_transgender_count__2022,tb_pediatric_cases_notified_transgender_count__2023,tb_pediatric_cases_notified_transgender_count__2024,tb_pediatric_cases_notified_transgender_percentage__2023,tb_pediatric_cases_notified_transgender_percentage__2024,tb_pediatric_cases_notified_transgender_source_note__2023
+Andaman and Nicobar Islands,10,13,12,17,5.7,77.3,8,9,7,5,2.1,22.7,0,,,,24,,,,0,0,,0,,0,NA
+Andhra Pradesh,1137,1246,1400,1313,4.3,50,1086,1190,1307,1310,2.2,49.9,1410,,,,2310,,,,0,1,1,1,2.5,0.04,
+Arunachal Pradesh,153,137,158,135,11.6,51.7,127,136,132,126,8,48.3,3,,,,391,,,,0,1,,0,0,0,
+Assam,631,631,735,866,4.6,51.6,509,534,676,811,2.1,48.3,378,,,,1362,,,,1,1,2,1,10,0.06,
+Bihar,3625,5000,6333,7365,9.7,40.3,4975,7097,9103,10881,9.1,59.6,8428,,,,4628,,,,10,7,6,9,7.7,0.05,
+Chandigarh,203,162,158,163,9,56.2,182,100,122,126,6,43.4,20,,,,507,,,,2,4,1,1,33.3,0.34,
+Chhattisgarh,683,682,917,1094,6.4,50.1,616,727,997,1090,4.1,49.9,932,,,,1361,,,,0,3,,1,0,0.05,
+Dadra and Nagar Haveli and Daman and Diu,43,30,34,28,8.7,56,18,13,26,22,4.9,44,,7,1,,,48,32,,0,0,,0,,0,NA
+Delhi,5875,5990,5468,5212,12.6,60.3,3535,3539,3487,3419,7.8,39.6,1836,,,,9166,,,,6,8,3,10,4.8,0.12,
+Goa,27,31,31,27,3.7,46.6,29,30,21,31,1.7,53.4,10,,,,66,,,,0,0,,0,0,0,
+Gujarat,3041,3205,3400,3245,6.3,49.7,3029,3060,3544,3281,3.8,50.3,4610,,,,4358,,,,3,2,2,1,3.6,0.02,
+Haryana,1946,2181,2431,2503,7.6,57.4,1374,1641,1888,1856,4.1,42.6,1290,,,,2684,,,,1,2,3,0,9.1,0,
+Himachal Pradesh,309,264,290,251,4.6,57.8,206,206,244,183,2.4,42.2,85,,,,635,,,,1,0,2,0,50,0,
+Jammu and Kashmir,290,324,312,301,6.3,57.7,218,259,295,221,4.2,42.3,,,,91,,,,699,0,0,1,0,50,0,
+Jharkhand,1000,1278,1291,1484,6.8,46.9,1248,1437,1546,1681,3.9,53.1,1463,,,,1699,,,,0,1,3,0,13,0,
+Karnataka,1472,1453,1762,1542,6.1,48.8,1571,1456,1786,1618,3.6,51.2,1539,,,,3370,,,,3,2,,1,0,0.03,
+Kerala,407,360,459,244,5.5,48.2,382,305,436,262,2.9,51.8,555,,,,918,,,,0,0,,0,0,0,
+Ladakh,1,3,5,6,2.9,66.7,4,1,3,3,1.7,33.3,,,,,,,,,0,0,,0,,0,NA
+Lakshadweep,0,1,1,0,11.1,,0,0,,0,0,,0,,,,2,,,,0,0,,0,,,NA
+Madhya Pradesh,4832,5811,6739,6691,9.4,48.2,5469,6528,8041,7200,6.9,51.8,5926,,,,11926,,,,7,8,3,1,5.4,0.01,
+Maharashtra,5931,7760,7274,6796,7,56.5,3944,4857,5494,5224,4.4,43.4,6350,,,,7625,,,,10,2,3,7,2.5,0.06,
+Manipur,44,22,48,26,4.8,40,29,34,38,39,2.3,60,31,,,,82,,,,0,0,,0,0,0,
+Meghalaya,134,152,166,151,8.2,50.2,130,131,143,150,4.9,49.8,131,,,,312,,,,1,0,,0,0,0,
+Mizoram,65,30,83,92,9.4,50.8,66,47,63,89,5.2,49.2,4,,,,210,,,,0,0,,0,,0,NA
+Nagaland,87,102,105,119,6.6,49.4,101,95,94,122,3.6,50.6,47,,,,294,,,,0,0,,0,,0,NA
+Odisha,947,954,1089,1175,5.4,51.2,830,930,1180,1115,3,48.6,402,,,,2078,,,,2,0,,3,0,0.13,
+Puducherry,48,22,25,12,4.4,29.3,38,25,27,29,2.8,70.7,7,,,,125,,,,0,0,,0,,0,NA
+Punjab,1715,1802,1768,1735,7.1,59.6,1068,1080,1201,1177,3.7,40.4,865,,,,2554,,,,7,5,4,0,14.3,0,
+Rajasthan,3270,3456,3829,3644,6.6,47,3713,3862,4605,4109,4.1,53,5268,,,,5397,,,,0,3,6,2,8.5,0.03,
+Sikkim,31,38,30,29,4.4,53.7,27,25,19,25,2.6,46.3,2,,,,58,,,,0,0,,0,0,0,
+Tamil Nadu,1440,1382,1675,1578,5.5,49.7,1509,1372,1781,1594,2.7,50.3,3316,,,,2483,,,,1,1,1,0,2.3,0,
+Telangana,1158,1141,1212,1205,4.2,57,853,773,825,910,1.9,43,736,,,,1670,,,,2,1,,0,0,0,
+Tripura,15,16,29,19,3.4,37.3,25,26,29,32,1.2,62.7,0,,,,42,,,,0,0,,0,,0,NA
+Uttar Pradesh,11324,14501,16880,20411,7.4,50.2,9757,12475,16137,20226,5.2,49.8,16045,,,,15393,,,,9,12,14,9,6.1,0.02,
+Uttarakhand,595,610,764,754,6.7,56.5,372,409,550,581,3.5,43.5,448,,,,972,,,,1,0,2,0,15.4,0,
+West Bengal,1409,1670,1557,1656,4.7,52.2,1079,1299,1303,1514,1.9,47.7,1150,,,,2365,,,,0,0,,3,0,0.09,

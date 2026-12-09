@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><style>[data-preview-hidden]{display:none!important}a[data-preview-pdf]{color:inherit;text-decoration:none;cursor:help}</style><script>
+(()=>{/* Preview: hide data downloads, keep chart images, neutralise links to source PDFs. */
+const DATA=/\b(download|export)\b/i, IMAGE=/\b(svg|png|image)\b/i;
+const oc=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&!/\.(svg|png)$/i.test(this.getAttribute('download')||''))return;return oc.call(this)};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&!/\.(svg|png)$/i.test(a.getAttribute('download')||a.getAttribute('href')||'')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function sweep(root){
+ for(const el of root.querySelectorAll?root.querySelectorAll('a,button'):[]){
+  const t=(el.textContent||'').trim(),h=el.getAttribute('href')||'';
+  if(el.closest('nav,header')&&!/\.(csv|zip|xlsx|tsv)/i.test(h))continue;
+  if(el.tagName==='A'&&/(^|\/)sources\/[^#]*\.pdf/i.test(decodeURI(h))){el.removeAttribute('href');el.setAttribute('data-preview-pdf','');el.title='Source PDFs are not included in this preview';continue}
+  const dataLink=/(^|\/)(downloads)\//.test(h)||/\.(csv|zip|xlsx|tsv)(\?|#|$)/i.test(h)||(el.hasAttribute('download')&&!/\.(svg|png)$/i.test(el.getAttribute('download')||h));
+  if(dataLink||(DATA.test(t)&&!IMAGE.test(t)))el.setAttribute('data-preview-hidden','');
+ }}
+const go=()=>{sweep(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){sweep(n.parentNode||n)}}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><base href="../../dist/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find TB measures · India TB Data</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="indicators.css"><link rel="stylesheet" href="topic-theme.css">
+<script defer src="assets/catalog.js"></script><script defer src="assets/families/index.js"></script><script defer src="assets/indicators.js"></script><script defer src="indicators-ui.js"></script>
+<link rel="stylesheet" href="release-theme.css"><link rel="stylesheet" href="../one_page/view.css"></head>
+<body><a class="skip" href="#main">Skip to measures</a>
+
+<main id="main" class="shell explorer">
+<section class="explorer-intro"><p class="eyebrow"><span class="rule"></span>2002–2024 · State, UT and district reports</p><h1>Find a TB measure</h1><p>Choose an indicator, check its years and download the data.</p>
+<label class="search-main" for="family-search">Search measures<input id="family-search" type="search" placeholder="Try treatment success, PMDT, TPT, PLHIV or private sector" autocomplete="off"></label>
+</section>
+<details class="coverage-overview" id="measure-coverage"><summary>Compare report-year coverage</summary><p id="measure-coverage-caption"></p><div class="measure-coverage-scroll"><table id="measure-coverage-table"></table></div></details>
+<div class="indicator-layout">
+<section aria-labelledby="browse-title"><div class="section-heading"><div><p class="eyebrow">Browse measures</p><h2 id="browse-title">Choose a subject and section</h2></div><p id="family-count" role="status"></p></div>
+<div class="pathway" id="pathway" aria-label="TB care pathway"></div>
+<details id="filters-drawer" class="filters-drawer"><summary id="filters-summary">Filters (0)</summary><div class="subject-links" id="subject-links" aria-label="Subjects"></div>
+<div class="filter-panel">
+<label>Subject<select id="subject"><option value="">All subjects</option></select></label>
+<label>Section<select id="section"><option value="">All sections</option></select></label>
+<label>Sector<select id="sector"><option value="">All sectors</option><option value="Public">Public</option><option value="Private">Private</option><option value="Total">Total</option><option value="Unspecified">Sector unspecified</option></select></label>
+<label>Sex<select id="sex"><option value="">All sexes</option><option>Male</option><option>Female</option><option>Transgender</option><option>Other</option></select></label><label>Population<select id="population"><option value="">All populations</option><option>Child</option><option>Gender</option><option>Tribal</option><option>Other groups</option></select></label>
+<label>Unit<select id="unit"><option value="">All units</option><option>Count</option><option>Percent</option><option>Rate</option><option>Other</option></select></label>
+<label>Geography<select id="level"><option value="">All geographies</option><option>State / UT</option><option>India</option><option>District</option></select></label>
+<label>From report<select id="from-year"><option value="">Any year</option></select></label><label>To report<select id="to-year"><option value="">Any year</option></select></label>
+</div>
+<div class="tier-controls" role="group" aria-label="Measure detail level"><button type="button" data-tier="core" aria-pressed="true">Core</button><button type="button" data-tier="detailed" aria-pressed="false">Core + detailed</button><button type="button" data-tier="all" aria-pressed="false">Include archive</button></div>
+<div class="browse-tools"><button id="reset-filters" type="button" class="plain">Reset filters</button><span>Core measures are shown first.</span></div>
+<nav id="section-nav" class="section-nav" aria-label="Choose a subject section"></nav></details>
+<div id="family-list" aria-live="polite"></div>
+</section>
+<aside id="selection-panel" aria-labelledby="selection-title"><div class="basket"><h2 id="selection-title">Your selection</h2><p id="selection-summary" aria-live="polite">Add a measure and its variants.</p><div id="basket-list"></div><button id="clear-selection" class="plain" type="button">Clear selection</button>
+<fieldset><legend>Report years</legend><div class="range-row"><label>From<select id="export-from"></select></label><label>To<select id="export-to"></select></label></div></fieldset>
+<div class="download-group"><button id="download-tidy" class="button primary">Download tidy CSV</button><button id="download-dictionary" class="button secondary">Download metadata</button>
+<details class="export-code"><summary>Use in R or Python</summary><pre><code>tb &lt;- read.csv("India_TB_selected_tidy.csv")</code></pre><pre><code>import pandas as pd
+tb = pd.read_csv("India_TB_selected_tidy.csv")</code></pre></details>
+<details><summary>More download formats</summary><button id="download-core" class="button secondary">Core records CSV</button><button id="download-archive" class="button secondary">Source columns CSV</button><button id="download-district" class="button secondary">District records CSV</button></details><p id="export-status" role="status"></p></div></div></aside>
+</div>
+<div class="explorer-note">Read the definition notes before comparing years. <a href="about.html#definitions">About definitions and coverage</a> · <a href="download.html">Download the full dataset</a></div>
+</main>
+<footer><div class="shell"><strong>India TB Data</strong><span>Central TB Division annual reports · 2002–2024</span><a href="index.html">Home</a></div><small class="tb-number-key">1 lakh = 100,000 (100K).</small></footer>
+<script src="../one_page/view.js"></script></body></html>

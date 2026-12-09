@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><style>[data-preview-hidden]{display:none!important}a[data-preview-pdf]{color:inherit;text-decoration:none;cursor:help}</style><script>
+(()=>{/* Preview: hide data downloads, keep chart images, neutralise links to source PDFs. */
+const DATA=/\b(download|export)\b/i, IMAGE=/\b(svg|png|image)\b/i;
+const oc=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&!/\.(svg|png)$/i.test(this.getAttribute('download')||''))return;return oc.call(this)};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&!/\.(svg|png)$/i.test(a.getAttribute('download')||a.getAttribute('href')||'')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function sweep(root){
+ for(const el of root.querySelectorAll?root.querySelectorAll('a,button'):[]){
+  const t=(el.textContent||'').trim(),h=el.getAttribute('href')||'';
+  if(el.closest('nav,header')&&!/\.(csv|zip|xlsx|tsv)/i.test(h))continue;
+  if(el.tagName==='A'&&/(^|\/)sources\/[^#]*\.pdf/i.test(decodeURI(h))){el.removeAttribute('href');el.setAttribute('data-preview-pdf','');el.title='Source PDFs are not included in this preview';continue}
+  const dataLink=/(^|\/)(downloads)\//.test(h)||/\.(csv|zip|xlsx|tsv)(\?|#|$)/i.test(h)||(el.hasAttribute('download')&&!/\.(svg|png)$/i.test(el.getAttribute('download')||h));
+  if(dataLink||(DATA.test(t)&&!IMAGE.test(t)))el.setAttribute('data-preview-hidden','');
+ }}
+const go=()=>{sweep(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){sweep(n.parentNode||n)}}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><base href="../../dist/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Download India TB annual report data, browse annual tables and preview State/UT values.">
+<title>Download the data · India TB Data</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="release-pages.css">
+<link rel="stylesheet" href="release-theme.css"><link rel="stylesheet" href="../one_page/view.css"></head>
+<body>
+
+<main id="main" style="max-width:760px;margin:60px auto;padding:0 20px;font:17px/1.6 Arial,sans-serif"><h1 style="font:normal 40px/1.1 Georgia,serif">Get the data</h1><p>The data files are not public yet. To get the dataset, email <a href="mailto:suraj.bhor4@gmail.com?subject=India%20TB%20Data%20request">suraj.bhor4@gmail.com</a>.</p></main>
+<footer class="release-footer"><p>Source reports: Central TB Division, Government of India · 2002–2024</p><a href="about.html">About the data</a><small class="tb-number-key">1 lakh = 100,000 (100K).</small></footer>
+<script src="assets/catalog.js"></script><script src="assets/tables.js"></script><script src="download-page.js"></script>
+<script src="../one_page/view.js"></script></body></html>

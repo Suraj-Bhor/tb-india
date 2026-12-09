@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><style>[data-preview-hidden]{display:none!important}a[data-preview-pdf]{color:inherit;text-decoration:none;cursor:help}</style><script>
+(()=>{/* Preview: hide data downloads, keep chart images, neutralise links to source PDFs. */
+const DATA=/\b(download|export)\b/i, IMAGE=/\b(svg|png|image)\b/i;
+const oc=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&!/\.(svg|png)$/i.test(this.getAttribute('download')||''))return;return oc.call(this)};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&!/\.(svg|png)$/i.test(a.getAttribute('download')||a.getAttribute('href')||'')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function sweep(root){
+ for(const el of root.querySelectorAll?root.querySelectorAll('a,button'):[]){
+  const t=(el.textContent||'').trim(),h=el.getAttribute('href')||'';
+  if(el.closest('nav,header')&&!/\.(csv|zip|xlsx|tsv)/i.test(h))continue;
+  if(el.tagName==='A'&&/(^|\/)sources\/[^#]*\.pdf/i.test(decodeURI(h))){el.removeAttribute('href');el.setAttribute('data-preview-pdf','');el.title='Source PDFs are not included in this preview';continue}
+  const dataLink=/(^|\/)(downloads)\//.test(h)||/\.(csv|zip|xlsx|tsv)(\?|#|$)/i.test(h)||(el.hasAttribute('download')&&!/\.(svg|png)$/i.test(el.getAttribute('download')||h));
+  if(dataLink||(DATA.test(t)&&!IMAGE.test(t)))el.setAttribute('data-preview-hidden','');
+ }}
+const go=()=>{sweep(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){sweep(n.parentNode||n)}}).observe(document.documentElement,{childList:true,subtree:true})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataset explorer · India TB Data</title>
+<link rel="stylesheet" href="explore.css"><script defer src="browser-data/catalog.js"></script><script defer src="browser-data/labels.js"></script><script defer src="explore.js"></script></head><body>
+<a class="skip" href="#workspace">Skip to dataset</a><header><a class="brand" href="index.html"><i></i>India TB Data</a><span class="crumb">Dataset explorer</span><a class="walk" href="index.html">Walkthrough</a></header>
+<div class="layout"><aside class="library"><button id="library-toggle" aria-expanded="false">Browse datasets</button><div id="library-content"><h2>Data library</h2><input id="find-set" type="search" aria-label="Search datasets" placeholder="Find a table or subject"><div class="selects"><select id="group" aria-label="Dataset collection"></select><select id="year" aria-label="Report edition in catalogue"></select></div><p id="catalog-count"></p><div id="catalog"></div><button id="more-sets">Show more datasets</button></div></aside>
+<main id="workspace"><div class="dataset-head"><div><p id="kind" class="eyebrow"></p><h1 id="title">Dataset explorer</h1><p id="description"></p></div><button class="primary" id="export" disabled>Export CSV</button></div>
+<p role="status" id="status">Opening dataset…</p>
+<div id="tools" hidden><div class="metrics" id="metrics"></div>
+<div class="tabs" aria-label="Dataset views"><button data-view="rows" aria-pressed="true">Data table</button><button data-view="profile" aria-pressed="false">Column profile</button><button data-view="schema" aria-pressed="false">Data dictionary</button></div>
+<section class="filterbox" aria-label="Filter records"><input type="search" id="query" aria-label="Search across all data columns" placeholder="Search rows across all columns"><div id="facets"></div><button id="add-filter">Add column filter</button><div class="active" id="active"></div></section>
+<section id="rows"><div class="toolbar"><h2>Records</h2><button id="cols">Choose columns</button></div><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><div class="pager"><span id="range"></span><button id="prev">Previous</button><button id="next">Next</button></div></section>
+<section id="profile" hidden><div class="toolbar"><h2>Column profile</h2><button id="choose-profile">Choose field</button></div><h3 id="field-title"></h3><div id="profile-content"></div></section>
+<section id="schema" hidden><div class="toolbar"><h2>Data dictionary</h2><input type="search" id="schema-search" placeholder="Find a field" aria-label="Search column dictionary"></div><div id="schema-list"></div><button id="schema-more">Show more fields</button></section>
+</div></main></div>
+<dialog id="picker"><div class="toolbar"><h2 id="pick-title"></h2><button data-close="picker">Close</button></div><input id="pick-search" type="search" placeholder="Search column names or headings" aria-label="Find columns"><div id="pick-list"></div><button id="pick-more">Show more columns</button></dialog>
+<dialog id="record"><div class="toolbar"><h2>Record details</h2><button data-close="record">Close</button></div><div id="record-source"></div><input id="record-search" type="search" placeholder="Find a field in this record" aria-label="Find a field in this record"><dl id="record-fields"></dl><button id="record-more">Show more fields</button></dialog>
+<dialog id="export-dialog"><div class="toolbar"><h2>Export filtered records</h2><button data-close="export-dialog">Close</button></div><p id="export-summary"></p><button id="export-all" class="primary">All columns</button> <button id="export-visible">Visible columns</button></dialog><dialog id="condition"><form id="rule-form"><div class="toolbar"><h2>Filter a column</h2><button type="button" data-close="condition">Cancel</button></div><h3 id="rule-field"></h3><label>Condition <select id="operator"><option value="is">Equals</option><option value="contains">Contains text</option><option value="between">Numeric range</option><option value="blank">Is blank</option></select></label><div id="bounds"><label id="operand-label"><span>Value</span><input id="operand"></label><label id="upper-label" hidden>Maximum<input id="upper" type="number" step="any"></label></div><p id="rule-error" role="alert"></p><button class="primary">Apply filter</button></form></dialog></body></html>

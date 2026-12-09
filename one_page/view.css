@@ -1,0 +1,5 @@
+:root,html,body{color-scheme:light!important;height:auto!important;min-height:0!important;background:white!important}
+body{margin:0!important}body>.tb-masthead,body>footer,.story-switch,.atlas-tools>a[href="index.html"]{display:none!important}
+main.shell,main.wrap,main.release-page{width:100%!important;max-width:none!important;margin:0!important;padding:clamp(10px,2.4vw,30px)!important;box-sizing:border-box}
+.page-intro,.explorer-intro,.state-heading{padding-top:0!important}.page-intro h1,.explorer-intro h1,.state-heading h1{font:600 clamp(23px,3vw,38px)/1.15 Arial,sans-serif!important;letter-spacing:-.04em!important}
+@media print{body>footer{display:block!important}}
